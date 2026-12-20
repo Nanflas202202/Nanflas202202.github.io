@@ -1,0 +1,93 @@
+/* ═══════════════════════════════════════════════════════════════
+   首页 · 原版布局的 WinUI 2 重排
+   右侧整幅立绘；左上同一行：Logo + 实时时钟（整块 Acrylic 品牌栏）；
+   下方放大版项目列表与快捷入口。首页不渲染任何二级标题。
+   ═══════════════════════════════════════════════════════════════ */
+.home-classic { background: transparent !important; overflow: visible; }
+.home-stage { position: relative; flex: 1; width: 100%; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 42%); align-items: stretch; }
+.home-left { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(26px, 4vh, 48px) clamp(15px, 2vw, 30px) clamp(18px, 2.8vh, 30px) clamp(30px, 3.5vw, 62px); }
+
+/* 上半部分：Logo 与时钟同一行，共用一整块更饱满的 Acrylic 品牌栏 */
+.home-masthead { display: flex; align-items: center; justify-content: space-between; gap: clamp(13px, 1.6vw, 26px); width: 100%; padding: clamp(13px, 1.8vh, 19px) clamp(14px, 1.6vw, 22px); border-radius: 4px; background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px); box-shadow: 0 2px 6px rgba(0,35,75,.085), 0 0 .5px rgba(0,0,0,.09); }
+.home-brand { flex: 0 1 auto; min-width: 0; display: inline-flex; align-items: center; text-decoration: none; border-radius: 4px; }
+.home-brand__logo { display: block; width: auto; height: clamp(50px, 5.6vh, 66px); max-width: 100%; object-fit: contain; object-position: left center; }
+.home-clock { flex: 0 0 auto; margin: 0 0 0 auto; text-align: right; }
+.home-clock__date { display: flex; align-items: center; justify-content: flex-end; gap: 9px; color: #323130; font-size: clamp(12.5px, .95vw, 14.5px); font-weight: 600; line-height: 1.45; letter-spacing: .015em; white-space: nowrap; }
+.home-clock__date span + span { display: inline-flex; align-items: center; gap: 9px; }
+.home-clock__date span + span::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: #605e5c; }
+.home-clock__time { margin-top: 1px; color: var(--accent); font-family: var(--font-display); font-size: clamp(56px, 5.2vw, 84px); font-weight: 300; line-height: 1.05; letter-spacing: -.035em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.home-clock__time > span { margin-left: 6px; font-size: .43em; font-weight: 300; letter-spacing: -.008em; opacity: .78; }
+
+/* 下半部分：更宽、更高的项目列表 */
+.home-projects { display: flex; flex-direction: column; gap: 11px; width: 100%; margin-top: clamp(25px, 4.8vh, 48px); }
+.home-project { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 88px; padding: 12px 16px; border-radius: 4px; background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 .5px rgba(0,0,0,.075); color: var(--text); text-decoration: none; transition: background .1s ease, box-shadow .1s ease; }
+.home-project:hover { background: rgba(255,255,255,.97); box-shadow: 0 2px 6px rgba(0,0,0,.105), 0 0 .5px rgba(0,0,0,.06); }
+.home-project:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.home-project__logo { flex: 0 0 158px; width: 158px; height: 60px; display: flex; align-items: center; justify-content: center; padding: 7px 10px; border-radius: 4px; background: #ffffff; box-shadow: 0 0 .5px rgba(0,0,0,.13); }
+.home-project__logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.home-project__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.home-project__copy strong { color: #201f1e; font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -.005em; }
+.home-project__copy > span { margin-top: 3px; color: #605e5c; font-size: 13.5px; line-height: 1.62; }
+.home-project > .glyph { color: #73726f; }
+
+/* 快捷入口：均分整行宽度，更大点击区域 */
+.home-quick { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 15px; }
+.home-quick a { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 104px; min-height: 44px; padding: 8px 14px; border-radius: 4px; background: rgba(255,255,255,.64); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 1px 2px rgba(0,0,0,.055); color: #323130; font-size: 13.5px; font-weight: 400; line-height: 1.45; text-decoration: none; transition: background .1s ease, box-shadow .1s ease; }
+.home-quick a:hover { background: rgba(255,255,255,.95); color: #201f1e; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.home-quick a:focus-visible { outline: 2px solid #201f1e; outline-offset: 2px; }
+.home-quick .glyph { color: var(--accent); }
+.home-classic .home-bottom { max-width: none; width: 100%; margin-top: auto; padding: 18px 0 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; color: #605e5c; font-size: 12px; }
+.home-classic .legacy-link { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 11px; border: none !important; border-radius: 4px; background: rgba(255,255,255,.64) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #323130; font-size: 12.5px; }
+.home-classic .legacy-link:hover { background: rgba(255,255,255,.95) !important; }
+.home-classic .legacy-link small { display: none; }
+.home-bottom__copyright { color: #605e5c; font-size: 12px; }
+
+/* 右侧整幅立绘舞台 */
+.home-character { position: relative; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 8px 14px 0; }
+.home-character .home-portrait__image { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 8px); object-fit: contain; object-position: center bottom; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; filter: drop-shadow(0 8px 14px rgba(0,35,75,.14)); cursor: pointer; user-select: none; -webkit-user-drag: none; animation: homePortraitIn .25s ease both; }
+@keyframes homePortraitIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.home-character__controls { position: absolute; left: 50%; bottom: clamp(17px, 3vh, 28px); z-index: 2; transform: translateX(-50%); display: flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 4px; background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 1px 3px rgba(0,0,0,.11), 0 0 .5px rgba(0,0,0,.12); white-space: nowrap; }
+.home-character__controls .round-btn { width: 29px; height: 29px; border: none; background: transparent; color: #323130; }
+.home-character__controls .round-btn:hover { background: rgba(0,0,0,.065); color: #201f1e; }
+.home-character .portrait-dots { display: flex; align-items: center; gap: 3px; padding: 0 2px; }
+.home-character .portrait-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #b8b6b4; cursor: pointer; transition: width .15s ease, background .15s ease; }
+.home-character .portrait-dots button.is-active { width: 18px; border-radius: 4px; background: var(--accent); }
+.home-character__sep { width: 1px; height: 21px; margin: 0 3px; background: rgba(32,31,30,.17); }
+.home-character__controls label { color: #323130 !important; font-size: 11.5px !important; }
+
+@media (max-width: 1180px) {
+  .home-left { padding-left: 32px; padding-right: 16px; }
+  .home-project { gap: 13px; padding: 11px 13px; }
+  .home-project__logo { flex-basis: 144px; width: 144px; height: 56px; padding: 6px 8px; }
+  .home-project__copy strong { font-size: 16px; }
+}
+@media (max-width: 960px) {
+  .home-stage { display: flex; flex-direction: column; min-height: 0; }
+  .home-character { order: 1; height: min(43vh, 400px); min-height: 270px; padding: 8px 20px 0; }
+  .home-character .home-portrait__image { max-height: 100%; max-width: 100%; }
+  .home-character__controls { bottom: 10px; }
+  .home-left { order: 2; padding: 21px 24px 26px; }
+  .home-masthead { padding: 13px 17px; }
+  .home-brand__logo { height: 44px; }
+  .home-clock__time { font-size: clamp(46px, 7vw, 58px); }
+  .home-projects { margin-top: 23px; }
+  .home-classic .home-bottom { margin-top: 23px; padding-top: 0; }
+}
+@media (max-width: 520px) {
+  .home-left { padding: 18px 17px 23px; }
+  .home-masthead { padding: 10px 12px; gap: 7px; }
+  .home-brand__logo { height: 30px; }
+  .home-clock__date { gap: 6px; font-size: 11px; }
+  .home-clock__date span + span { gap: 6px; }
+  .home-clock__time { font-size: clamp(40px, 11.2vw, 48px); }
+  .home-clock__time > span { margin-left: 4px; }
+  .home-project { gap: 11px; padding: 10px 11px; min-height: 82px; }
+  .home-project__logo { flex-basis: 124px; width: 124px; height: 52px; padding: 5px 7px; }
+  .home-project__copy strong { font-size: 15px; }
+  .home-project__copy > span { font-size: 12px; line-height: 1.55; }
+  .home-quick { gap: 6px; margin-top: 11px; }
+  .home-quick a { flex: 1 1 calc(50% - 3px); min-height: 42px; padding: 7px 10px; font-size: 13px; }
+  .home-character__controls { padding: 4px 7px; gap: 3px; }
+  .home-character__sep { margin: 0 1px; }
+  .home-character__controls label { font-size: 11px !important; }
+}

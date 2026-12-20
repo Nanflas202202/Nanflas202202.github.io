@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════════════════════════
+   WinUI 2 统一排版：Segoe UI 字阶、4px 圆角、克制的层级、白色内容面。
+   这一层覆盖早期偏网页宣传风的尺寸与装饰，让全站回到 Windows 应用的语法。
+   ═══════════════════════════════════════════════════════════════ */
+:root { --radius: 4px !important; --shadow-card: 0 1px 2px rgba(0,0,0,.065), 0 0 .5px rgba(0,0,0,.06) !important; }
+body { font-size: 14px; line-height: 1.5; }
+.glass-card, .store-card, .feature-tile, .about-project-card, .about-float-card, .about-timeline__card, .products-intro__tile { border-radius: 4px !important; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 .5px rgba(0,0,0,.05) !important; }
+.eyebrow { margin-bottom: 9px; font-size: 11px; font-weight: 600; letter-spacing: .065em; }
+.eyebrow > i { display: none; }
+.page-intro { max-width: 1240px; padding: 30px 32px 21px; gap: 28px; align-items: center; }
+.page-intro h1 { margin-bottom: 10px; font-size: clamp(28px, 3vw, 36px); font-weight: 600; line-height: 1.3; letter-spacing: -.012em; }
+.page-intro__lead { max-width: 720px; font-size: 14px; line-height: 1.85; }
+.section-wrap { max-width: 1240px; padding: 32px 32px 50px; }
+.section-heading { margin-bottom: 20px; }
+.section-heading h2 { margin-bottom: 5px; font-size: 24px; font-weight: 600; line-height: 1.35; letter-spacing: -.008em; }
+.section-heading p { font-size: 13px; line-height: 1.75; }
+.site-footer { display: none !important; }
+.app-shell > main { min-width: 0; }
+.app-rail .glyph { color: inherit; }
+/* 侧栏蓝色 Acrylic：库生成的半透明 rgba 白着色 + 原生 backdrop-filter 模糊壁纸。 */
+.app-rail.acrylic { background: rgba(255,255,255,.035) !important; background-blend-mode: normal !important; -webkit-backdrop-filter: blur(26px) saturate(1.28) !important; backdrop-filter: blur(26px) saturate(1.28) !important; }
+.app-rail::before { background: rgba(0, 101, 194, 0.46) !important; }
+
+/* ── 首页 · Windows 10 应用仪表盘 ───────────────────────────── */
+.uwp-home-app { background: transparent !important; }
+.uwp-home-app .splash-screen { position: fixed; inset: 0; z-index: 2200; display: flex; align-items: center; justify-content: center; background: #f3f3f3; color: #201f1e; opacity: 1; transition: opacity .35s ease; }
+.uwp-home-app .splash-screen.is-leaving { opacity: 0; }
+.splash-screen__content { display: flex; flex-direction: column; align-items: center; }
+.splash-screen__logo { display: block; width: auto; height: 76px; max-width: 84vw; margin: 0; }
+.splash-screen small { margin-top: 11px; color: #605e5c; font-size: 12px; letter-spacing: 0; }
+.home-dashboard { min-height: 100vh; display: flex; flex-direction: column; color: var(--text); }
+.home-dashboard__head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; width: 100%; max-width: 1320px; margin: 0 auto; padding: 24px 34px 15px; }
+.home-dashboard__head > div:first-child > small { display: block; color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .065em; line-height: 1.5; }
+.home-dashboard__head h1 { margin: 1px 0 2px; font-family: var(--font-display); font-size: 31px; font-weight: 600; line-height: 1.3; letter-spacing: -.012em; }
+.home-dashboard__head p { margin: 0; color: #605e5c; font-size: 12.5px; }
+.home-dashboard__clock { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 4px; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 1px 2px rgba(0,0,0,.06); color: var(--accent); }
+.home-dashboard__clock strong { color: var(--text); font-size: 19px; font-weight: 600; letter-spacing: .01em; line-height: 1.2; }
+.home-dashboard__clock > span { color: #605e5c; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 18px; }
+.home-dashboard__body { flex: 1; display: flex; flex-direction: column; gap: 23px; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 34px 28px; }
+.home-spotlight { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(290px, .82fr); grid-template-rows: 1fr auto; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 0 .5px rgba(0,0,0,.08); }
+.home-spotlight__copy { padding: 29px 30px 23px 32px; align-self: center; }
+.home-spotlight__eyebrow { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; }
+.home-spotlight__copy h2 { margin: 8px 0 10px; font-family: var(--font-display); font-size: clamp(30px, 3.2vw, 39px); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+.home-spotlight__lead { max-width: 620px; margin: 0; color: #484644; font-size: 14px; line-height: 1.88; }
+.home-spotlight__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
+.home-spotlight__status { display: flex; flex-wrap: wrap; gap: 6px 19px; margin-top: 18px; color: #605e5c; font-size: 12px; }
+.home-spotlight__status span { display: inline-flex; align-items: center; gap: 5px; }
+.home-spotlight__status .glyph { color: var(--accent); }
+.home-spotlight .home-portrait { position: relative; min-height: 290px; display: block; margin: 0; padding: 0; overflow: hidden; background: #deedf9; }
+.home-spotlight__visual .home-portrait__name { position: absolute; top: 17px; left: 19px; z-index: 2; color: #005a9e; font-size: 11px; font-weight: 600; letter-spacing: .01em; }
+.home-spotlight__visual .home-portrait__image { display: block; width: 100%; height: 100%; max-height: 355px; object-fit: contain; object-position: center bottom; padding: 20px 22px 0; margin: 0 auto; }
+.home-spotlight__controls { position: absolute; right: 15px; bottom: 13px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 4px 6px; border-radius: 4px; background: rgba(255,255,255,.87); box-shadow: 0 1px 2px rgba(0,0,0,.09); }
+.home-spotlight__controls .round-btn { width: 29px; height: 29px; border: none; background: transparent; color: #323130; }
+.home-spotlight__controls .round-btn:hover { background: rgba(0,0,0,.065); color: #201f1e; }
+.home-spotlight__controls .portrait-dots { display: flex; align-items: center; gap: 3px; padding: 0 2px; }
+.home-spotlight__controls .portrait-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #c8c6c4; }
+.home-spotlight__controls .portrait-dots button.is-active { width: 18px; border-radius: 4px; background: var(--accent); }
+.home-spotlight__footer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 16px; padding: 8px 19px 9px 25px; border-top: 1px solid rgba(32,31,30,.09); background: rgba(255,255,255,.32); color: #605e5c; font-size: 11.5px; }
+.home-spotlight__footer > span { line-height: 1.65; }
+.home-section { display: flex; flex-direction: column; gap: 11px; }
+.home-section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.home-section__head h2 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.35; letter-spacing: -.005em; }
+.home-section__head p { margin: 2px 0 0; color: #605e5c; font-size: 12.5px; line-height: 1.6; }
+.home-section__more { font-size: 12.5px; font-weight: 600; }
+.home-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.home-apps .home-app-card { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: start; gap: 13px; min-height: 0; margin: 0; padding: 18px 18px 17px; border: none !important; border-radius: 4px !important; background: rgba(255,255,255,.86) !important; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 1px 2px rgba(0,0,0,.065) !important; color: var(--text); overflow: visible; transform: none !important; }
+.home-apps .work-card__icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 4px; background: var(--accent); color: #fff; }
+.home-apps .work-card__copy { min-width: 0; }
+.home-apps .work-card__copy > small { display: block; color: var(--accent); font-size: 10.5px; font-weight: 600; line-height: 1.45; letter-spacing: .015em; }
+.home-apps .work-card__copy h3 { margin: 1px 0 4px; color: var(--text); font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -.005em; }
+.home-apps .work-card__copy p { margin: 0; color: #605e5c; font-size: 12.5px; line-height: 1.75; }
+.home-apps .work-card__copy .tag-row { margin-top: 8px; gap: 4px; }
+.home-apps .work-card__copy .tag { padding: 1px 6px; font-size: 10.5px; font-weight: 400; }
+.home-apps .work-card__footer { margin: 0; padding: 0; display: flex; align-items: center; }
+.home-apps .work-card__footer .u-btn.u-btn { min-height: 32px; padding: 3px 11px; font-size: 12px; }
+.home-dashboard .dock-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.home-dashboard .dock-tile { display: flex; align-items: center; gap: 11px; min-height: 82px; padding: 13px 13px; border: none !important; border-radius: 4px !important; background: rgba(255,255,255,.83) !important; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 1px 2px rgba(0,0,0,.06) !important; color: var(--text); transition: background .1s ease; }
+.home-dashboard .dock-tile:hover { background: rgba(255,255,255,.97) !important; transform: none; }
+.home-dashboard .dock-tile__icon { flex: 0 0 auto; width: 39px; height: 39px; display: grid; place-items: center; border-radius: 4px; background: var(--accent-tint); color: var(--accent); }
+.home-dashboard .dock-tile > div { flex: 1; min-width: 0; }
+.home-dashboard .dock-tile h3 { margin: 0 0 2px; color: var(--text); font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+.home-dashboard .dock-tile p { margin: 0; color: #605e5c; font-size: 11px; line-height: 1.6; }
+.home-dashboard .dock-tile > .glyph { color: #8a8886; }
+.home-dashboard .home-bottom { max-width: none; margin: 0; padding: 2px 0 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px 16px; color: #605e5c; font-size: 11.5px; }
+.home-dashboard .legacy-link { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; border: none !important; border-radius: 4px; background: rgba(255,255,255,.66) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #323130; font-size: 12px; }
+.home-dashboard .legacy-link:hover { background: rgba(255,255,255,.94) !important; }
+.home-dashboard .legacy-link small { display: none; }
+
+@media (max-width: 1100px) {
+  .home-dashboard .dock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-apps .home-app-card { grid-template-columns: 48px minmax(0, 1fr); }
+  .home-apps .work-card__footer { grid-column: 2; }
+}
+@media (max-width: 820px) {
+  .home-dashboard__head { padding: 19px 20px 12px; }
+  .home-dashboard__body { padding: 0 20px 22px; gap: 19px; }
+  .home-spotlight { grid-template-columns: 1fr; }
+  .home-spotlight .home-portrait { min-height: 250px; max-height: 300px; }
+  .home-spotlight__copy { padding: 23px 21px 17px; }
+  .home-spotlight__footer { padding-left: 21px; padding-right: 16px; }
+  .home-apps { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .home-dashboard__head h1 { font-size: 27px; }
+  .home-dashboard__clock { padding: 6px 10px; }
+  .home-dashboard .dock-grid { grid-template-columns: 1fr; }
+  .home-spotlight .home-portrait { min-height: 225px; }
+  .home-spotlight__copy h2 { font-size: 29px; }
+  .page-intro { padding: 23px 19px 16px; }
+  .section-wrap { padding: 24px 19px 38px; }
+}
+
+/* ── 移除蓝色小标题：眉题、英文 KICKER、蓝色 small 标签不再显示 ── */
+.eyebrow,
+.home-dashboard__head > div:first-child > small,
+.home-spotlight__eyebrow,
+.home-apps .work-card__copy > small,
+.products-intro__tile small, .products-archive small,
+.blog-aside__card > small,
+.mail-list-title small,
+.console-status__eyebrow,
+.zako-preview__head small, .zako-dial > small,
+.zako-notification small,
+.download-intro__badge small, .download-results__head small,
+.about-timeline__card small,
+.workspace-head__copy small, .release-detail__head small, .archive-detail__identity > small,
+.history-note small, .zako-closing__panel .eyebrow { display: none !important; }
+.home-dashboard__head h1 { margin-top: 0; }
+.home-spotlight__copy h2 { margin-top: 0; }

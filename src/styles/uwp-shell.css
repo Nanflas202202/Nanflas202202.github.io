@@ -1,0 +1,110 @@
+/* ═══════════════════════════════════════════════════════════════
+   Outlook for Windows 式 WinUI 2 导航
+   一级：蓝色 Acrylic 图标轨道 / 展开文字；二级：各产品；三级：产品目录。
+   折叠时点击带子项的一级入口，在其右侧弹出白色二级面板。
+   ═══════════════════════════════════════════════════════════════ */
+:root { --rail-width: 258px; }
+:root.rail-is-collapsed { --rail-width: 56px; }
+.app-shell { box-sizing: border-box; padding-left: var(--rail-width); min-height: 100vh; background: rgba(243, 247, 252, 0.46) !important; }
+.app-rail { position: fixed; inset: 0 auto 0 0; z-index: 200; width: var(--rail-width); height: 100vh; height: 100dvh; display: flex; flex-direction: column; align-items: stretch; color: #ffffff; overflow: hidden; isolation: isolate; border: none !important; border-radius: 0 !important; box-shadow: 2px 0 10px rgba(0,35,70,.13) !important; }
+.app-rail::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.app-rail > * { position: relative; z-index: 1; }
+.rail-top { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 15px 11px 11px 18px; }
+.rail-logo { display: inline-flex; align-items: center; min-width: 0; padding: 0; border: none; border-radius: 0; background: transparent !important; box-shadow: none !important; }
+.rail-logo img { display: block; width: auto; height: 31px; max-width: 174px; object-fit: contain; filter: brightness(0) invert(1); opacity: .97; }
+.rail-toggle { flex: 0 0 auto; width: 35px; height: 35px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; background: rgba(255,255,255,.075); color: #ffffff; cursor: pointer; transition: background .1s ease; }
+.rail-toggle:hover { background: rgba(255,255,255,.17); }
+.rail-toggle:active { background: rgba(255,255,255,.23); }
+.rail-toggle:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
+.rail-back.u-btn.u-btn { align-self: stretch; justify-content: flex-start !important; gap: 9px; min-height: 38px; margin: 0 12px 8px; padding: 6px 11px !important; border: none !important; border-radius: 4px; background: rgba(255,255,255,.09) !important; color: #ffffff !important; font-size: 13.5px; font-weight: 400; box-shadow: none; }
+.rail-back.u-btn.u-btn:hover { background: rgba(255,255,255,.17) !important; }
+.rail-back .rail-back__label { color: #ffffff; }
+.rail-back .glyph { color: inherit; }
+.rail-nav { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; overflow-x: hidden; padding: 8px 8px 14px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+.rail-nav::-webkit-scrollbar { width: 4px; }
+.rail-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 2px; }
+.rail-link { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 9px 12px; border: 0; border-radius: 4px; background: transparent; color: rgba(255,255,255,.92); font-family: var(--font-sans); font-size: 14.5px; font-weight: 400; line-height: 1.45; text-align: left; cursor: pointer; transition: background .1s ease, color .1s ease; }
+.rail-link .glyph { opacity: .9; }
+.rail-link:hover { background: rgba(255,255,255,.11); color: #fff; }
+.rail-link:focus-visible { outline: 2px solid #ffffff; outline-offset: -2px; }
+.rail-link.is-active { background: rgba(255,255,255,.18); color: #fff; font-weight: 600; }
+.rail-link.is-active .glyph { opacity: 1; }
+.rail-link__label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-link__marker { position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 2px 2px 0; background: #fff; }
+.rail-parent__chevron { margin-left: auto; opacity: .78; transition: transform .16s ease; }
+.rail-parent__chevron.is-open { transform: rotate(90deg); }
+
+/* 二级：各产品 */
+.rail-submenu { display: flex; flex-direction: column; gap: 1px; margin: 1px 0 5px 17px; padding: 1px 0 1px 9px; border-left: 1px solid rgba(255,255,255,.22); }
+.rail-product__toggle { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 34px; padding: 7px 7px; border: 0; border-radius: 4px; background: transparent; color: rgba(255,255,255,.86); font-family: var(--font-sans); font-size: 12.8px; font-weight: 400; line-height: 1.4; text-align: left; cursor: pointer; transition: background .1s ease; }
+.rail-product__toggle:hover { background: rgba(255,255,255,.10); color: #fff; }
+.rail-product__toggle.is-active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.rail-product__toggle:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.rail-product__toggle > span:not(.glyph) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-product__chevron { flex: 0 0 auto; opacity: .72; transition: transform .16s ease; }
+.rail-product__chevron.is-open { transform: rotate(90deg); }
+
+/* 三级：产品的目录与入口 */
+.rail-leaves { display: flex; flex-direction: column; gap: 1px; margin: 1px 0 5px 10px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,.19); }
+.rail-leaf { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 5px 7px 5px 4px; border-radius: 4px; color: rgba(255,255,255,.77); font-size: 12px; font-weight: 400; line-height: 1.4; transition: background .1s ease, color .1s ease; }
+.rail-leaf:hover { background: rgba(255,255,255,.09); color: #fff; }
+.rail-leaf:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.rail-leaf.is-active { background: rgba(255,255,255,.17); color: #fff; font-weight: 600; }
+.rail-leaf__dot { flex: 0 0 auto; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.55); }
+.rail-leaf.is-active .rail-leaf__dot { background: #fff; }
+.rail-leaf > .glyph { margin-left: auto; opacity: .75; }
+
+/* 收起：只留下蓝色图标轨道（与 Outlook 折叠导航一致） */
+.app-rail.is-collapsed { width: 56px; }
+.app-rail.is-collapsed .rail-top { justify-content: center; padding: 12px 0 8px; }
+.app-rail.is-collapsed .rail-logo { display: none; }
+.app-rail.is-collapsed .rail-toggle { width: 36px; height: 36px; }
+.app-rail.is-collapsed .rail-back.u-btn.u-btn { align-self: center; justify-content: center !important; width: 42px; min-height: 40px; margin: 1px 0 7px; padding: 0 !important; }
+.app-rail.is-collapsed .rail-back__label { display: none; }
+.app-rail.is-collapsed .rail-nav { padding: 6px 6px 12px; gap: 4px; }
+.app-rail.is-collapsed .rail-link { justify-content: center; gap: 0; min-height: 44px; padding: 11px 0; }
+.app-rail.is-collapsed .rail-link__label, .app-rail.is-collapsed .rail-parent__chevron { display: none; }
+.app-rail.is-collapsed .rail-link__marker { left: 1px; top: 8px; bottom: 8px; }
+
+/* 收起时点击一级入口：右侧弹出 WinUI 浅色二级面板，继续点产品展开三级 */
+.rail-flyout { position: fixed; top: 0; bottom: 0; left: 56px; z-index: 190; width: 282px; display: flex; flex-direction: column; padding: 17px 12px 18px; overflow-y: auto; background: #f3f3f3; color: #201f1e; box-shadow: 4px 0 14px rgba(0,0,0,.13), 1px 0 2px rgba(0,0,0,.08); animation: railFlyoutIn .15s ease both; }
+@keyframes railFlyoutIn { from { opacity: 0; transform: translateX(-7px); } to { opacity: 1; transform: translateX(0); } }
+.rail-flyout__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 11px 13px; }
+.rail-flyout__head strong { color: #201f1e; font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.4; }
+.rail-flyout__head a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-size: 12px; font-weight: 600; line-height: 1.5; }
+.rail-flyout__head a:hover { text-decoration: underline; }
+.rail-flyout__list { display: flex; flex-direction: column; gap: 1px; }
+.rail-flyout__product { display: flex; flex-direction: column; }
+.rail-flyout__toggle { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 47px; padding: 7px 10px; border: 0; border-radius: 4px; background: transparent; color: #201f1e; font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; cursor: pointer; }
+.rail-flyout__toggle:hover { background: rgba(0,0,0,.055); }
+.rail-flyout__toggle.is-active { background: rgba(0,120,215,.10); color: #005a9e; font-weight: 600; }
+.rail-flyout__toggle:focus-visible { outline: 2px solid #201f1e; outline-offset: -2px; }
+.rail-flyout__icon { flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,120,215,.12); color: var(--accent); }
+.rail-flyout__toggle > span:nth-child(2) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-flyout .rail-leaves { margin: 0 0 5px 20px; padding-left: 11px; border-left-color: #d2d0ce; }
+.rail-flyout .rail-leaf { min-height: 32px; padding: 6px 8px; color: #484644; font-size: 12.5px; }
+.rail-flyout .rail-leaf:hover { background: rgba(0,0,0,.055); color: #201f1e; }
+.rail-flyout .rail-leaf.is-active { background: rgba(0,120,215,.11); color: #005a9e; font-weight: 600; }
+.rail-flyout .rail-leaf__dot { background: #8a8886; }
+.rail-flyout .rail-leaf.is-active .rail-leaf__dot { background: var(--accent); }
+.rail-flyout .rail-product__chevron { color: #605e5c; }
+.notfound-page .notfound-brand { left: 28px; top: 25px; }
+
+@media (max-width: 620px) {
+  :root, :root.rail-is-collapsed { --rail-width: 0px; }
+  .app-shell { padding-left: 0; padding-bottom: 65px; }
+  .app-rail, .app-rail.is-collapsed { inset: auto 0 0 0; width: 100%; height: 65px; flex-direction: row; align-items: center; padding: 0 3px; box-shadow: 0 -2px 10px rgba(0,35,70,.14) !important; }
+  .rail-top { display: none; }
+  .rail-back.u-btn.u-btn, .app-rail.is-collapsed .rail-back.u-btn.u-btn { flex: 0 0 auto; align-self: auto; width: 44px; min-height: 44px; margin: 0 2px 0 0; padding: 0 !important; justify-content: center !important; background: rgba(255,255,255,.12) !important; }
+  .rail-back__label { display: none; }
+  .rail-nav, .app-rail.is-collapsed .rail-nav { flex-direction: row; align-items: stretch; flex: 1; min-width: 0; height: 100%; padding: 0 !important; gap: 0 !important; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .rail-nav::-webkit-scrollbar { display: none; }
+  .rail-link, .app-rail.is-collapsed .rail-link { flex: 1 0 54px; flex-direction: column; justify-content: center; gap: 2px; min-width: 54px; height: 56px; min-height: 56px; padding: 4px 5px; font-size: 10px; line-height: 1.25; text-align: center; }
+  .rail-link__label, .app-rail.is-collapsed .rail-link__label { display: block; max-width: 100%; font-size: 10px; white-space: nowrap; }
+  .rail-parent__chevron { display: none !important; }
+  .rail-link.is-active { background: rgba(255,255,255,.15); }
+  .rail-link__marker, .app-rail.is-collapsed .rail-link__marker { left: 10px; right: 10px; top: auto; bottom: 0; width: auto; height: 3px; border-radius: 2px 2px 0 0; }
+  .rail-flyout { left: 0; right: 0; top: auto; bottom: 65px; width: 100%; max-height: 58vh; padding: 14px 12px 16px; border-radius: 4px 4px 0 0; box-shadow: 0 -4px 14px rgba(0,0,0,.15); animation: none; }
+  .notfound-page .notfound-brand { left: 19px; top: 21px; }
+  .notfound-main { padding-bottom: 22px; }
+}

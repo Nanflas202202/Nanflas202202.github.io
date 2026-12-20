@@ -1,0 +1,134 @@
+/* ═══════════════════════════════════════════════════════════════
+   WinUI 2 · Acrylic + Wallpaper
+   这些变量全部来自 react-uwp Theme 生成的 acrylicTexture*.style：
+   浅色主题的白色着色层、壁纸模糊贴图与混合模式都由库完成，
+   这里只把同一份材质铺到全站的应用栏、卡片、对话框与输入区域。
+   ═══════════════════════════════════════════════════════════════ */
+html { background: #dce9f6; }
+body { background: transparent !important; }
+#root { position: relative; z-index: 0; min-height: 100vh; background: transparent; }
+.acrylic-bridge { min-height: 100vh; }
+.app-theme.app-theme { background: transparent !important; }
+.app-shell, .home-page, .nvt-page, .zako-page, .download-page, .changelog-page, .history-page, .about-page, .blog-page, .notfound-page { background: transparent !important; }
+.app-shell { background: rgba(241, 246, 251, 0.22) !important; }
+.acrylic { border: none !important; }
+
+/* 应用栏与页脚直接使用 <Acrylic> 组件；其余表面消费同一份库生成的 CSS 变量。 */
+.site-header { background: transparent; border: none !important; box-shadow: none !important; }
+.site-header__inner { min-height: 66px; max-width: 1240px; gap: 24px; padding-left: 28px; padding-right: 28px; }
+.site-brand { padding: 0; }
+.site-logo { display: block; width: auto; height: 43px; max-width: 230px; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.site-logo--footer { height: 34px; max-width: 190px; }
+.site-nav__link { padding-top: 21px; padding-bottom: 20px; color: #201f1e; }
+.site-nav__link:hover { background: rgba(255, 255, 255, 0.36); }
+.site-nav__link.is-active { background: rgba(255, 255, 255, 0.26); }
+.site-nav__link.is-active::after { left: 10px; right: 10px; height: 2px; background: var(--accent); }
+.site-footer { background: transparent; border-top: none; box-shadow: none; color: var(--text); }
+.site-footer__inner { padding-top: 39px; padding-bottom: 27px; }
+.site-footer__bottom { border-top-color: rgba(32, 31, 30, 0.12); }
+.site-footer__brand .brand-line { margin-bottom: 12px; }
+.site-footer__column a:hover { color: var(--accent-press); }
+
+/* Acrylic 卡片：从库的 acrylicTexture20 取最明亮的浅色着色，保证壁纸之上仍然清晰。 */
+.glass-card {
+  background: var(--uwp-acrylic-20-background, rgba(255, 255, 255, 0.78)) !important;
+  background-blend-mode: var(--uwp-acrylic-20-blend, exclusion) !important;
+  -webkit-backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important;
+  backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important;
+  border: none !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.085), 0 0.5px 1px rgba(0, 0, 0, 0.06) !important;
+}
+.fluent-dialog {
+  background: var(--uwp-acrylic-20-background, rgba(255, 255, 255, 0.8)) !important;
+  background-blend-mode: var(--uwp-acrylic-20-blend, exclusion) !important;
+  -webkit-backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important;
+  backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important;
+  border: none !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18) !important;
+}
+.fluent-dialog__actions { background: rgba(255, 255, 255, 0.32); border-top-color: rgba(32, 31, 30, 0.10); }
+.dialog-backdrop { background: rgba(25, 35, 50, 0.28); }
+
+/* 轻量表面也沿用 Acrylic，而不是另画一套实色卡片。 */
+.home-portrait__frame, .dock-tile, .feature-tile, .store-card, .release-card, .archive-card, .about-project-card, .about-float-card, .about-timeline__card, .blog-entry, .blog-aside__card, .blog-aside__quote, .blog-more, .zako-notification, .zako-module__visual, .history-note, .cta-panel, .zako-closing__panel, .home-note, .changelog-latest, .blog-loading, .empty-state {
+  background: var(--uwp-acrylic-20-background, rgba(255, 255, 255, 0.78)) !important;
+  background-blend-mode: var(--uwp-acrylic-20-blend, exclusion) !important;
+  -webkit-backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important;
+  backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important;
+  border: none !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.075), 0 0.5px 1px rgba(0, 0, 0, 0.05) !important;
+}
+.home-note blockquote, .cta-panel p, .zako-closing p, .history-note p { color: var(--text-soft); }
+.home-note .text-link, .history-note small, .zako-closing__panel .eyebrow { color: var(--accent-press); }
+.history-note__icon { color: #fff; }
+.zako-preview { background: var(--uwp-acrylic-20-background, rgba(255, 255, 255, 0.78)) !important; background-blend-mode: var(--uwp-acrylic-20-blend, exclusion) !important; -webkit-backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important; backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important; border: none !important; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.075) !important; }
+.zako-preview:not(.is-light) { background: rgba(37, 37, 38, 0.86) !important; color: #f3f2f1; }
+.zako-module__visual .zako-dial, .zako-demo-controls + .zako-mock .zako-dial { background: rgba(255, 255, 255, 0.44) !important; border: none !important; }
+.zako-preview .zako-dial { background: rgba(255, 255, 255, 0.38) !important; border: none !important; }
+.zako-preview:not(.is-light) .zako-dial { background: rgba(51, 51, 52, 0.88) !important; }
+.zako-notification--strip, .zako-notification--small { background: rgba(255, 255, 255, 0.42) !important; border: none !important; box-shadow: none !important; }
+.zako-notification--main { box-shadow: none !important; }
+.theme-palette, .archive-card__lang, .archive-versions li, .archive-dates > div, .contact-card { background: rgba(255, 255, 255, 0.34) !important; border: none !important; box-shadow: none !important; }
+.proof-strip > div { background: var(--uwp-acrylic-40-background, rgba(255,255,255,.6)) !important; background-blend-mode: var(--uwp-acrylic-40-blend, exclusion) !important; -webkit-backdrop-filter: var(--uwp-acrylic-40-filter, blur(24px)) !important; backdrop-filter: var(--uwp-acrylic-40-filter, blur(24px)) !important; border-left-color: rgba(32,31,30,.10) !important; border-top-color: rgba(32,31,30,.10) !important; border-bottom-color: rgba(32,31,30,.10) !important; }
+.proof-strip > div:first-child { border-left-color: transparent !important; }
+
+/* WinUI 2 · 控件无边框：靠填充、悬停高光与焦点可见性区分状态。 */
+.u-btn.u-btn, .btn-link { border: none !important; background-clip: padding-box; }
+.u-btn--accent.u-btn--accent, .btn-link--accent { background: var(--accent) !important; color: #fff !important; }
+.u-btn--secondary.u-btn--secondary, .btn-link--secondary { background: rgba(255, 255, 255, 0.56) !important; color: var(--text) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.u-btn--secondary.u-btn--secondary:hover, .btn-link--secondary:hover { background: rgba(255, 255, 255, 0.84) !important; }
+.u-btn--ghost.u-btn--ghost, .btn-link--ghost { background: transparent !important; color: var(--accent-press) !important; }
+.u-btn--ghost.u-btn--ghost:hover, .btn-link--ghost:hover { background: rgba(255, 255, 255, 0.42) !important; }
+.round-btn, .tag { border: none !important; }
+.round-btn { background: rgba(255, 255, 255, 0.48); }
+.round-btn:hover { background: rgba(255, 255, 255, 0.82); }
+.tag { background: rgba(32, 31, 30, 0.065); }
+.tag--cyan, .tag--pink, .tag--violet { background: rgba(0, 120, 215, 0.12); border: none; }
+.tag--amber { background: rgba(201, 156, 0, 0.16); border: none; }
+.tag--mint { background: rgba(16, 124, 16, 0.13); border: none; }
+.download-search > div, .changelog-search > div { border: none !important; border-radius: 4px !important; background: rgba(255, 255, 255, 0.58) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 -1px 0 rgba(0,0,0,0.10); }
+.download-search > div input, .changelog-search > div input { background: transparent !important; color: var(--text) !important; }
+.theme-swatch, .archive-card__lang, .archive-versions li, .archive-dates > div { border: none !important; }
+.blog-more { border: none !important; }
+.code-window { border: none !important; }
+.article-markdown img { border: none !important; }
+.article-paper { border: none !important; }
+
+/* 启动页与 404 顶部沿用原版 Logo。 */
+.splash-screen__logo { display: block; width: auto; height: 78px; max-width: 82vw; object-fit: contain; margin-bottom: 6px; }
+.splash-screen small { margin-top: 12px; color: var(--muted); font-size: 10px; letter-spacing: .12em; }
+.notfound-brand { display: inline-flex; align-items: center; }
+.notfound-brand .site-logo { height: 41px; max-width: 220px; }
+.notfound-page .notfound-card { background: var(--uwp-acrylic-20-background, rgba(255,255,255,.78)) !important; background-blend-mode: var(--uwp-acrylic-20-blend, exclusion) !important; backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important; -webkit-backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)) !important; border: none !important; }
+.notfound-boot { padding: 26px 34px; border-radius: 8px; background: var(--uwp-acrylic-20-background, rgba(255,255,255,.72)); background-blend-mode: var(--uwp-acrylic-20-blend, exclusion); backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)); -webkit-backdrop-filter: var(--uwp-acrylic-20-filter, blur(24px)); box-shadow: 0 2px 5px rgba(0,0,0,.06); }
+
+@media (max-width: 850px) {
+  .site-logo { height: 36px; max-width: 180px; }
+  .site-header__inner { padding-left: 20px; padding-right: 20px; min-height: 58px; }
+  .site-nav__link { padding-top: 12px; padding-bottom: 11px; }
+}
+@media (max-width: 640px) {
+  .site-logo { height: 32px; max-width: 158px; }
+  .site-logo--footer { height: 31px; }
+  .splash-screen__logo { height: 58px; }
+  .notfound-brand .site-logo { height: 34px; max-width: 178px; }
+  .glass-card { box-shadow: 0 1px 3px rgba(0,0,0,.08) !important; }
+}
+/* 其余带描边的交互外壳与提示卡也统一去边框，保留语义色底与文本对比。 */
+.home-cycle-toggle { border: none !important; background: rgba(255, 255, 255, 0.46) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.legacy-link { border: none !important; background: rgba(255, 255, 255, 0.54) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.legacy-link:hover { background: rgba(255, 255, 255, 0.82) !important; border: none !important; }
+.legacy-link small { border-left-color: rgba(32, 31, 30, 0.16); }
+.notfound-error { border: none !important; }
+.article-head__cover { border: none !important; }
+.archive-card__glyph, .zako-signoff > span, .zako-module__no, .zako-demo-controls button, .zako-demo-controls button.is-active { border: none !important; }
+.archive-card__glyph, .zako-signoff > span { background: rgba(0, 120, 215, 0.12) !important; }
+.zako-module__no { background: rgba(0, 120, 215, 0.12) !important; }
+.zako-demo-controls button { background: rgba(255, 255, 255, 0.55); }
+.zako-demo-controls button.is-active { background: var(--accent); color: #fff; }
+.zako-demo-controls + .zako-mock .zako-dial, .zako-preview .zako-dial { border: none !important; }
+/* 原生 ContentDialog 的正文排版；弹窗外观、遮罩与交互交给 react-uwp。 */
+.copyright-dialog__content { max-width: 520px; text-align: left; }
+.copyright-dialog__content p { margin: 0 0 10px; color: var(--text); font-size: 14px; line-height: 1.8; }
+.copyright-dialog__content p:last-child { margin-bottom: 0; }
+.copyright-dialog__content strong { color: var(--text); font-weight: 600; }

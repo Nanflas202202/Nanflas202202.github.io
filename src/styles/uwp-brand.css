@@ -1,0 +1,93 @@
+/* ═══════════════════════════════════════════════════════════════
+   正式品牌资产 + Outlook 式折叠弹出目录
+   ZakoCountdown / Nanflas Virus Trainer / Errorsia Yusulif Studio
+   ═══════════════════════════════════════════════════════════════ */
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+
+/* ── 侧栏二级产品：直接在蓝色 Acrylic 上放官方字标 ── */
+.rail-product__brand { display: inline-flex; align-items: center; justify-content: flex-start; flex: 1; min-width: 0; min-height: 31px; padding: 4px 8px; border-radius: 4px; background: rgba(255,255,255,.95); box-shadow: 0 1px 2px rgba(0,20,45,.12); overflow: hidden; }
+.rail-product__brand img { display: block; width: auto; height: 22px; max-width: 100%; object-fit: contain; object-position: left center; }
+.rail-product__toggle { min-height: 40px; padding-top: 5px; padding-bottom: 5px; }
+.rail-product__toggle.is-active .rail-product__brand { background: #ffffff; box-shadow: 0 1px 2px rgba(0,20,45,.18); }
+.rail-product__toggle > .rail-product__chevron { margin-left: 1px; }
+
+/* ── 图 3：折叠后的浅色「所有产品」面板 ── */
+.rail-flyout { width: 292px; padding: 21px 14px 22px; background: #f3f3f3; box-shadow: 4px 0 14px rgba(0,0,0,.14), 1px 0 2px rgba(0,0,0,.07); }
+.rail-flyout__head { padding: 1px 11px 16px; }
+.rail-flyout__head strong { color: #111111; font-family: var(--font-sans); font-size: 22px; font-weight: 400; line-height: 1.35; }
+.rail-flyout__head a { gap: 3px; padding: 3px 5px; border-radius: 4px; color: #201f1e; font-size: 12px; font-weight: 400; }
+.rail-flyout__head a:hover { background: rgba(0,0,0,.055); text-decoration: none; }
+.rail-flyout__head a .glyph { color: #201f1e; }
+.rail-flyout__toggle { gap: 11px; min-height: 53px; padding: 8px 11px; border-radius: 4px; color: #111111; font-size: 15px; font-weight: 400; }
+.rail-flyout__toggle:hover { background: rgba(0,0,0,.055); }
+.rail-flyout__toggle.is-active { background: rgba(0,120,215,.10); color: #111111; font-weight: 400; }
+.rail-flyout__toggle > .glyph { flex: 0 0 auto; margin-left: auto; }
+.rail-product__brand--flyout { flex: 0 1 auto !important; max-width: 205px; min-height: 37px; padding: 5px 10px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.085); }
+.rail-product__brand--flyout img { height: 25px; max-width: 180px; }
+.rail-flyout .rail-leaves { margin: 1px 0 7px 19px; padding: 2px 0 2px 12px; border-left: 1px solid #d2d0ce; }
+.rail-flyout .rail-leaf { gap: 0; min-height: 37px; padding: 8px 11px; border-radius: 4px; color: #202020; font-size: 14px; font-weight: 400; }
+.rail-flyout .rail-leaf:hover { background: rgba(0,0,0,.055); color: #111111; }
+.rail-flyout .rail-leaf.is-active { background: #cfe8fb; color: #111111; font-weight: 600; }
+.rail-flyout .rail-leaf__dot { display: none; }
+.rail-flyout .rail-leaf > .glyph { margin-left: 6px; color: #424242; }
+
+/* ── 官方 Logo：首页、产品列表、下载中心 ── */
+.home-apps .home-app-card { grid-template-columns: 142px minmax(0, 1fr) auto; }
+.home-apps .work-card__icon--brand { width: 136px; height: 55px; padding: 6px 9px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: #ffffff !important; color: inherit; box-shadow: 0 1px 2px rgba(0,0,0,.07); }
+.work-card__icon--brand img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.store-card__icon--brand { width: 140px !important; height: 58px !important; padding: 6px 9px; display: flex !important; align-items: center; justify-content: center; border-radius: 4px; background: #ffffff !important; color: inherit !important; box-shadow: 0 1px 2px rgba(0,0,0,.075); }
+.store-card__icon--brand img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.products-grid .store-card__icon--brand { width: 140px !important; height: 58px !important; }
+
+/* ── 产品详情页的品牌主视觉 ── */
+.product-logo { display: block; width: auto; max-width: 100%; height: auto; object-fit: contain; }
+.product-logo--nvt { height: clamp(58px, 6vw, 82px); max-width: 330px; margin: 0 0 15px; }
+.product-logo--zako { height: clamp(52px, 5vw, 70px); max-width: min(100%, 360px); margin: 0; }
+.zako-wordmark { display: block; margin: 0 0 15px; padding: 0; line-height: 0; }
+.shield-core { width: 188px; height: 112px; padding: 12px 15px; border-radius: 6px; background: #ffffff; box-shadow: 0 3px 9px rgba(0,0,0,.17); }
+.shield-core img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* ── Errorsia Yusulif Studio：关于页与 Zako 页尾部署名 ── */
+.about-brand-logo { display: block; width: min(100%, 430px); height: auto; max-height: 345px; object-fit: contain; filter: drop-shadow(0 5px 12px rgba(0,0,0,.09)); }
+.zako-signoff { align-items: center; gap: 12px; }
+.zako-signoff__logo { display: block; flex: 0 0 auto; width: auto; height: 57px; max-width: 138px; object-fit: contain; }
+.about-project-card__icon--brand { width: 96px; height: 48px; padding: 5px 7px; background: #ffffff !important; }
+.about-project-card__icon--brand img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+@media (max-width: 1200px) {
+  .home-apps .home-app-card { grid-template-columns: 128px minmax(0, 1fr); }
+  .home-apps .work-card__icon--brand { width: 122px; height: 52px; }
+}
+@media (max-width: 1100px) and (min-width: 821px) {
+  .home-apps .home-app-card { grid-template-columns: 128px minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .store-card__icon--brand, .products-grid .store-card__icon--brand { width: 112px !important; height: 52px !important; padding: 5px 7px; }
+  .home-apps .home-app-card { grid-template-columns: 118px minmax(0, 1fr); gap: 11px; padding: 15px 14px !important; }
+  .home-apps .work-card__icon--brand { width: 112px; height: 49px; padding: 5px 7px; }
+  .home-apps .work-card__footer { grid-column: 1 / -1; padding-left: 0; }
+  .product-logo--nvt { height: 54px; margin-bottom: 12px; }
+  .product-logo--zako { height: 46px; margin-bottom: 12px; }
+  .zako-signoff__logo { height: 46px; }
+  .zako-signoff small { padding-left: 0 !important; }
+  .about-brand-logo { width: min(100%, 340px); }
+}
+
+/* ── 三级目录：作为独立的第三列飞出，不再在父面板内向下展开 ── */
+.rail-leaves-panel { position: fixed; top: 0; bottom: 0; left: var(--rail-width); z-index: 185; width: 304px; display: flex; flex-direction: column; padding: 21px 14px 23px; overflow-y: auto; background: #ffffff; color: #201f1e; box-shadow: 4px 0 14px rgba(0,0,0,.12), 1px 0 2px rgba(0,0,0,.07); animation: railLeavesIn .16s ease both; }
+.rail-leaves-panel--after-flyout { left: 348px; }
+@keyframes railLeavesIn { from { opacity: 0; transform: translateX(-7px); } to { opacity: 1; transform: translateX(0); } }
+.rail-leaves-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: 0 0 auto; min-height: 53px; padding: 1px 8px 14px; }
+.rail-leaves-panel__head img { display: block; width: auto; height: auto; max-height: 40px; max-width: 226px; object-fit: contain; object-position: left center; }
+.rail-leaves-panel__head button { flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #605e5c; cursor: pointer; }
+.rail-leaves-panel__head button:hover { background: rgba(0,0,0,.055); color: #201f1e; }
+.rail-leaves-panel__head button:focus-visible { outline: 2px solid #201f1e; outline-offset: 1px; }
+.rail-leaves-panel .rail-leaves { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; border: none; }
+.rail-leaves-panel .rail-leaf { gap: 0; min-height: 43px; padding: 9px 12px; border-radius: 4px; color: #201f1e; font-size: 14.5px; font-weight: 400; line-height: 1.5; }
+.rail-leaves-panel .rail-leaf:hover { background: rgba(0,0,0,.055); color: #111111; }
+.rail-leaves-panel .rail-leaf.is-active { background: #cfe8fb; color: #111111; font-weight: 600; }
+.rail-leaves-panel .rail-leaf__dot { display: none; }
+.rail-leaves-panel .rail-leaf > .glyph { margin-left: auto; color: #605e5c; }
+@media (max-width: 620px) {
+  .rail-leaves-panel, .rail-leaves-panel--after-flyout { left: 0; right: 0; top: auto; bottom: 65px; z-index: 196; width: 100%; max-height: 58vh; padding: 15px 12px 17px; border-radius: 4px 4px 0 0; box-shadow: 0 -4px 14px rgba(0,0,0,.15); animation: none; }
+}

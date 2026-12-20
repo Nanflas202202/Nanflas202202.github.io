@@ -1,0 +1,35 @@
+
+/* ── 产品列表：当前维护的两件作品与历史档案入口 ─────────────── */
+.products-page { background: transparent !important; }
+.products-intro__facts { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 21px; margin-top: 22px; color: var(--muted); font-size: 12.5px; }
+.products-intro__facts strong { margin-right: 3px; color: var(--text); font-size: 16px; font-weight: 600; }
+.products-intro__facts > i { width: 1px; height: 14px; background: rgba(32,31,30,.2); }
+.products-intro__tile { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: var(--radius); }
+.products-intro__icon { flex: 0 0 auto; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 4px; color: #fff; background: var(--accent); }
+.products-intro__tile div { display: flex; flex-direction: column; min-width: 0; }
+.products-intro__tile small { color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .06em; }
+.products-intro__tile strong { margin: 2px 0; color: var(--text); font-size: 17px; font-weight: 600; }
+.products-intro__tile p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.products-catalog { padding-top: 22px; padding-bottom: 58px; }
+.products-catalog__head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 13px 20px; margin-bottom: 18px; }
+.products-catalog__head h2 { margin: 0; font-family: var(--font-display); font-size: clamp(25px, 2.8vw, 32px); font-weight: 600; color: var(--text); }
+.catalog-filter { display: flex; flex-wrap: wrap; gap: 4px; }
+.catalog-filter .u-btn.u-btn { min-height: 34px; padding: 2px 13px; font-size: 12.5px; font-weight: 400; }
+.catalog-filter .u-btn--accent.u-btn--accent { font-weight: 600; }
+.products-grid .store-card__actions .u-btn.u-btn { min-height: 34px; }
+.products-archive { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px 26px; padding: 23px 25px; border-radius: var(--radius); }
+.products-archive__copy { display: flex; align-items: center; gap: 15px; min-width: 260px; flex: 1 1 420px; }
+.products-archive__icon { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 4px; color: #ffffff; background: var(--accent); }
+.products-archive__copy div { min-width: 0; }
+.products-archive small { color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .06em; }
+.products-archive h2 { margin: 2px 0 4px; font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--text); }
+.products-archive p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; max-width: 640px; }
+.products-archive .action-row { flex: 0 0 auto; }
+@media (max-width: 640px) {
+  .products-catalog { padding-top: 14px; padding-bottom: 42px; }
+  .products-catalog__head { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .products-archive { padding: 19px 17px; }
+  .products-archive__copy { align-items: flex-start; }
+  .products-archive .action-row { width: 100%; }
+  .products-archive .action-row .u-btn.u-btn { flex: 1; white-space: normal; }
+}
