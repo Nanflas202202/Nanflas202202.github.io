@@ -1,5 +1,9 @@
+# 依赖与构建输出
 node_modules/
 .pnpm-store/
 dist/
 *.log
 *.tsbuildinfo
+
+# 本地无头浏览器验收用的临时配置
+/.edge-preview/

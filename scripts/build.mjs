@@ -122,6 +122,10 @@ if (!watch) {
     if (existsSync(join(root, meta))) copyFileSync(join(root, meta), join(dist, meta));
   }
   cpSync(join(root, 'site-old'), join(dist, 'site-old'), { recursive: true });
+  // 远端仍在维护的更新检查接口与旧站入口：原样带入发布目录，避免合并后丢失上游更新。
+  for (const upstreamDir of ['update', 'WebApps', 'yusulifstudio']) {
+    if (existsSync(join(root, upstreamDir))) cpSync(join(root, upstreamDir), join(dist, upstreamDir), { recursive: true });
+  }
   const total = statSync(join(dist, 'assets/react/app.js')).size + statSync(join(dist, 'assets/react/app.css')).size;
   console.log('已生成 ' + ROUTES.length + ' 个 React 页面；JS + CSS 共 ' + (total / 1024).toFixed(1) + ' KB（minified）。');
   console.log('部署目录：' + relative(root, dist) + '（已包含只读复制的老站备份与两页指定的旧产品页）。');
