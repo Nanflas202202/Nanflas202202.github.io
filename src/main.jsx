@@ -6,6 +6,8 @@ import NvtPage from './pages/NvtPage';
 import ZakoPage from './pages/ZakoPage';
 import DownloadPage from './pages/DownloadPage';
 import ProductsPage from './pages/ProductsPage';
+import WebAppsPage from './pages/WebAppsPage';
+import RattlePage from './pages/RattlePage';
 import ChangelogPage from './pages/ChangelogPage';
 import HistoryPage from './pages/HistoryPage';
 import AboutPage from './pages/AboutPage';
@@ -23,6 +25,8 @@ const PAGES = {
   nvt: { accent: ACCENT, Component: NvtPage },
   zako: { accent: ACCENT, Component: ZakoPage },
   products: { accent: ACCENT, Component: ProductsPage },
+  webapps: { accent: ACCENT, Component: WebAppsPage },
+  rattle: { accent: ACCENT, Component: RattlePage },
   download: { accent: ACCENT, Component: DownloadPage },
   changelog: { accent: ACCENT, Component: ChangelogPage },
   history: { accent: ACCENT, Component: HistoryPage },

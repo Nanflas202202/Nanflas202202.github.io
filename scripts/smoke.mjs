@@ -16,6 +16,7 @@ const plain = value => String(value).replace(/[\uE000-\uF8FF]/g, '').trim();
 let routeList = [
   ['index.html', 'home', 'Yusulif Studio'],
   ['pages/products/index.html', 'products', '产品列表'],
+  ['pages/webapps/index.html', 'webapps', 'WebApps'],
   ['pages/products/nfls-virus-trainer.html', 'nvt', '一个纯粹、免费、开源的安全工具'],
   ['pages/products/zako-countdown.html', 'zako', '把每一个值得期待的'],
   ['pages/studio/download-center.html', 'download', '选择分类或搜索名称'],
@@ -332,7 +333,7 @@ for (const [route, page, needle] of routeList) {
     assert.equal(doc.querySelector('.mail-item').classList.contains('is-selected'), true, 'clicking marks the message as selected');
     assert.ok(doc.querySelector('.mail-app').classList.contains('has-selection'));
     assert.equal(doc.querySelector('.mail-wallpaper-empty'), null, 'wallpaper is replaced after clicking a message');
-    assert.ok(doc.querySelector('.mail-preview .mail-prose.react-uwp-markdown-light'), 'right reading pane renders Markdown through react-uwp MarkdownRender after click');
+    assert.ok(doc.querySelector('.mail-preview .mail-prose.uwp-markdown[data-uwp-markdown]'), 'right reading pane renders Markdown from react-uwp getMd tokens after click');
     assert.equal(doc.querySelector('.mail-preview .mail-prose h1').textContent, '测试');
     assert.ok(doc.querySelector('.mail-preview .mail-cover img'), 'message cover is shown after click');
     assert.ok([...doc.querySelectorAll('.mail-preview button.u-btn')].some(b => b.textContent.includes('打开这封手记')));
@@ -364,7 +365,7 @@ for (const [route, page, needle] of routeList) {
   if (page === 'blog-post') {
     assert.match(doc.documentElement.style.getPropertyValue('--blog-background'), /pages\/blog\/assets\/backgrounds\/bg-(aurora|mountain|twilight|dream|sky)\.webp/);
     await wait(200);
-    assert.ok(doc.querySelector('.mail-reader .article-reader__content .mail-prose.react-uwp-markdown-light'), 'standalone article renders Markdown through react-uwp MarkdownRender in the Acrylic content column');
+    assert.ok(doc.querySelector('.mail-reader .article-reader__content .mail-prose.uwp-markdown[data-uwp-markdown]'), 'standalone article renders componentized react-uwp Markdown in the Acrylic content column');
     assert.ok(doc.querySelector('.article-reader__side .mail-reader__cover img'));
     assert.ok(doc.querySelector('.mail-reader.article-reader'));
     assert.equal(doc.querySelector('.mail-reader__subject h1').textContent, '测试文章');
@@ -378,8 +379,16 @@ for (const [route, page, needle] of routeList) {
     assert.ok(doc.querySelector('.mail-reader__cover img').getAttribute('src').endsWith('cover-test.webp'));
     const imgs = [...doc.querySelectorAll('.mail-reader .mail-prose img')].map(img => img.getAttribute('src'));
     assert.deepEqual(imgs, ['./assets/img/testphoto-75393724.webp', './assets/img/testphoto-137120763.webp']);
-    assert.ok(doc.querySelector('.mail-reader .mail-prose table'));
+    assert.ok(doc.querySelector('.mail-reader .mail-prose table.uwp-md-table'));
     assert.ok(doc.querySelector('.mail-reader .mail-prose pre'));
+    const taskRows = [...doc.querySelectorAll('.mail-reader .mail-prose .uwp-task-item')];
+    assert.equal(taskRows.length, 2, 'task list lines become native UWP CheckBox rows');
+    assert.deepEqual(taskRows.map(row => row.getAttribute('data-task-checked')), ['true', 'false']);
+    assert.ok(taskRows.every(row => row.querySelector('.uwp-task-checkbox > div')), 'each task row mounts react-uwp CheckBox');
+    assert.match(taskRows[0].textContent, /内容1/);
+    assert.ok(doc.querySelector('.mail-reader .mail-prose a.uwp-md-link'), 'Markdown links render through react-uwp HyperLink');
+    assert.ok(doc.querySelector('.mail-reader .mail-prose img.uwp-md-image'), 'Markdown images render through react-uwp Image');
+    assert.ok(doc.querySelector('.mail-reader .mail-prose .uwp-md-separator'), 'Markdown horizontal rules render through react-uwp Separator');
     assert.equal(env.errors.length, 0);
   }
   env.dom.window.close();

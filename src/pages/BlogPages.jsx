@@ -4,8 +4,8 @@ import { TextBox } from 'react-uwp/TextBox';
 import { ListView } from 'react-uwp/ListView';
 import { CommandBar } from 'react-uwp/CommandBar';
 import { AppBarButtonButton as AppBarButton } from 'react-uwp/AppBarButton';
-import { MarkdownRender, getMd } from 'react-uwp/MarkdownRender';
 import Glyph from '../components/Icons';
+import UwpMarkdown from '../components/UwpMarkdown';
 import { UButton, SiteHeader, Eyebrow, Tag } from '../components/Ui';
 import { POSTS, TAGLINES } from '../data/blog';
 import { classNames, href, go } from '../lib/site';
@@ -49,12 +49,11 @@ function MailAvatar({ small = false }) {
 }
 
 function MessageBody({ state, className = '' }) {
-  // 使用 react-uwp 自带的 markdown-it 工厂与 MarkdownRender；列表预览与独立文章页共用同一渲染入口。
-  const md = React.useMemo(() => getMd(), []);
+  // 使用 react-uwp 的 getMd 解析，并把任务清单、链接、图片、分隔线映射到库内置组件；预览与文章页共用。
   if (state.status === 'loading') return <div className='mail-body-state' role='status'><ProgressRing size={42} dotsNumber={6} speed={1800} /><strong>正在展开信纸…</strong><span>把文字从星尘里取出来</span></div>;
   if (state.status === 'error') return <div className='mail-body-state mail-body-state--error'><span className='empty-state__icon'><Glyph name='book' size={32} /></span><strong>这一封信暂时打不开</strong><span>{state.reason}</span></div>;
   if (state.status === 'empty') return <div className='mail-body-state'><span className='empty-state__icon'><Glyph name='mail' size={32} /></span><strong>选择一封手记开始阅读</strong><span>{TAGLINES[0]}</span></div>;
-  return <MarkdownRender md={md} text={state.text} className={classNames('article-markdown mail-prose', className)} />;
+  return <UwpMarkdown text={state.text} className={className} />;
 }
 
 export function BlogIndexPage() {

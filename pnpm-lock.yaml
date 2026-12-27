@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@primer/octicons-react':
+        specifier: 19.12.0
+        version: 19.12.0(react@16.14.0)
       marked:
         specifier: 4.3.0
         version: 4.3.0
@@ -223,6 +226,12 @@ packages:
 
   '@juggle/resize-observer@2.5.0':
     resolution: {integrity: sha512-Nmkeaj5LalJeciRVEqi9Uxi61r0LvGc2yhUCykhXuft9fMyb/6VkZbwJ+UmUl8bk2k6qhwd1qJw6S2YJ0joXlA==}
+
+  '@primer/octicons-react@19.12.0':
+    resolution: {integrity: sha512-xnVzFmeWqqiiv9XYZ0hrlytAlCrSZ+HM3JrRzmD/LiPgdyEhyG/qb/ewMukiDoF9Ckwy4rkd1zuDd3KAx4DIAw==}
+    engines: {node: '>=8'}
+    peerDependencies:
+      react: '>=16.3'
 
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
@@ -705,6 +714,10 @@ snapshots:
     optional: true
 
   '@juggle/resize-observer@2.5.0': {}
+
+  '@primer/octicons-react@19.12.0(react@16.14.0)':
+    dependencies:
+      react: 16.14.0
 
   agent-base@7.1.4: {}
 

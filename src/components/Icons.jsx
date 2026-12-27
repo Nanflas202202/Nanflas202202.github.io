@@ -33,6 +33,10 @@ const ICON_NAMES = {
   moon: 'QuietHours',
   people: 'People',
   add: 'Add',
+  chat: 'Comment',
+  apps: 'ViewAll',
+  edit: 'Edit',
+  refresh: 'Refresh',
 };
 
 export default function Glyph({ name, size = 20, strokeWidth, className = '', ...rest }) {

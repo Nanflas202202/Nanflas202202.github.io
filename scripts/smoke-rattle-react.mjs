@@ -1,0 +1,37 @@
+// 独立 React-UWP Rattle 页面的小考场：读取真实构建产物，验证独立外壳、快照与筛选分页。
+import { join, resolve, dirname } from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const jsdomModule = await import(pathToFileURL(join(root,'node_modules','jsdom','lib','api.js')).href);
+const { JSDOM, VirtualConsole } = jsdomModule.default || jsdomModule;
+const wait = ms => new Promise(done => setTimeout(done, ms));
+const errors=[]; const vc=new VirtualConsole(); vc.on('jsdomError',e=>{if(!/Not implemented/.test(e.message)) errors.push(e.message);}); vc.on('error',(...a)=>errors.push(a.join(' ')));
+const file=join(root,'dist','pages','rattle','index.html');
+const dom=await JSDOM.fromFile(file,{runScripts:'dangerously',resources:'usable',pretendToBeVisual:true,url:pathToFileURL(file).href,virtualConsole:vc,beforeParse(window){
+  window.HTMLCanvasElement.prototype.getContext=function(){ const gradient={addColorStop(){}}; return new Proxy({},{get(t,prop){ if(prop==='createLinearGradient'||prop==='createRadialGradient'||prop==='createPattern')return ()=>gradient; if(prop==='measureText')return ()=>({width:0}); if(prop==='getImageData')return ()=>({data:new Uint8ClampedArray(4)}); if(prop in t)return t[prop]; return ()=>{}; },set(t,prop,value){t[prop]=value;return true;}}); };
+}});
+const w=dom.window, d=w.document; const waitUntil=async(fn,n=5000)=>{const s=Date.now();while(Date.now()-s<n){if(fn())return true;await wait(30);}return false;};
+if(!(await waitUntil(()=>d.querySelector('[data-rattle-react]'),8000))) throw new Error('React Rattle page did not mount; errors='+errors.join('|'));
+const text=sel=>(d.querySelector(sel)?.textContent||'').trim();
+const assert=(ok,msg)=>{if(!ok)throw new Error(msg);};
+assert(text('.rattle-hero h1')==='No Thanks','PR title');
+assert(text('.rattle-hero').includes('bond15')&&text('.rattle-hero').includes('−13,271,239'),'byline and stats');
+assert(d.querySelector('.app-rail')===null&&d.querySelector('.app-shell')===null,'independent page has no shared UWP rail');
+assert([...d.querySelectorAll('.rattle-tab')].some(b=>b.textContent.includes('1,877'))&&[...d.querySelectorAll('.rattle-tab')].some(b=>b.textContent.includes('3,040')),'tab counts');
+assert(d.querySelector('.rattle-pr-body').textContent.includes('Have a good day'),'PR Markdown snapshot');
+const commentsTab=[...d.querySelectorAll('.rattle-tab')].find(b=>b.textContent.includes('讨论'));
+commentsTab.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await wait(120);
+assert(d.querySelectorAll('.rattle-item').length===20,'comments first page 20');
+assert(d.querySelector('.rattle-item .rattle-comment-actions').querySelectorAll('button').length===9,'comment actions expose reply plus all eight GitHub reaction emoji');
+assert(text('.rattle-commandbar').includes('游客阅读模式'),'GitHub command bar visible in guest mode');
+assert(d.querySelector('.rattle-composer__guest'),'guest comment composer shows connect action');
+const connectBtn=[...d.querySelectorAll('.rattle-commandbar button')].find(b=>b.textContent.includes('连接 GitHub')); connectBtn.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await wait(80);
+assert(d.querySelector('.rattle-dialog')&&d.querySelector('.rattle-dialog input[type="password"]'),'React account dialog opens with device flow and PAT form');
+d.querySelector('.rattle-dialog__close').click(); await wait(50); assert(!d.querySelector('.rattle-dialog'),'account dialog closes');
+assert(text('.rattle-summary').includes('1,877'),'comment total');
+const input=d.querySelector('.rattle-search input'); const setter=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set; setter.call(input,'LGTM'); input.dispatchEvent(new w.Event('input',{bubbles:true})); await wait(250);
+assert(text('.rattle-summary').includes('1,140'),'React search filters comments');
+assert([...d.querySelectorAll('.rattle-comment-body')].every(el=>/lgtm/i.test(el.textContent)),'filtered results match');
+assert(errors.length===0,'console errors: '+errors.join(' | '));
+console.log('React-UWP Rattle smoke: independent layout, snapshot, tabs, search & pagination passed ✓');
+w.close();

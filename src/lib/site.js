@@ -43,6 +43,11 @@ export const NAV_ITEMS = [
         { id: 'zako-features', label: '功能特色', path: 'pages/products/zako-countdown.html#features' },
         { id: 'zako-download', label: '官方下载', path: RELEASES.zako, external: true },
       ] },
+      { id: 'webapps', label: 'WebApps', folder: true, icon: 'apps', path: 'pages/webapps/index.html', children: [
+        { id: 'xjznote', label: 'XJZNote 便签本', icon: 'edit', path: 'site-old/WebApps/XJZNote.html' },
+        { id: 'rydirect', label: 'Rydirect', icon: 'arrow', path: 'site-old/WebApps/Rydirect.html' },
+        { id: 'rattle', label: 'Rattle PR #27 · 吃瓜专线', icon: 'chat', path: 'pages/rattle/index.html' },
+      ] },
       { id: 'history', label: '历史项目档案', direct: true, icon: 'book', path: 'pages/studio/history.html' },
     ],
   },

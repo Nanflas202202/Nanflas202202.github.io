@@ -40,11 +40,12 @@ const BACK_FALLBACKS = {
   nvt: 'pages/products/index.html',
   zako: 'pages/products/index.html',
   history: 'pages/products/index.html',
+  webapps: 'pages/products/index.html',
   changelog: 'index.html',
   'blog-post': 'pages/blog/index.html',
 };
-const PARENT_HIGHLIGHT = { nvt: 'products', zako: 'products', history: 'products', changelog: 'products', 'blog-post': 'blog' };
-const PRODUCT_OF = { nvt: 'nvt', zako: 'zako', changelog: 'nvt' };
+const PARENT_HIGHLIGHT = { nvt: 'products', zako: 'products', webapps: 'products', history: 'products', changelog: 'products', 'blog-post': 'blog' };
+const PRODUCT_OF = { nvt: 'nvt', zako: 'zako', webapps: 'webapps', changelog: 'nvt' };
 
 export function SiteHeader({ active }) {
   const fallback = BACK_FALLBACKS[active];
@@ -119,6 +120,7 @@ export function SiteHeader({ active }) {
               {!collapsed && isOpen && (
                 <div className='rail-submenu' aria-label='产品'>
                   {item.children.map(product => {
+                    if (product.folder) { const folderOpen = openProduct === product.id; return <button key={product.id} type='button' className={classNames('rail-product__folder', (folderOpen || activeProduct === product.id) && 'is-active')} onClick={() => toggleProduct(product.id)} aria-expanded={folderOpen}><Glyph name={product.icon} size={18} /><span className='rail-product__name'>{product.label}</span><Glyph name='chevron' size={12} className={classNames('rail-product__chevron', folderOpen && 'is-open')} /></button>; }
                     if (product.direct) return <a key={product.id} className={classNames('rail-product__direct', active === product.id && 'is-active')} href={href(product.path)} aria-current={active === product.id ? 'page' : undefined}><Glyph name={product.icon} size={18} /><span className='rail-product__name'>{product.label}</span><Glyph name='arrow' size={13} /></a>;
                     const productOpen = openProduct === product.id;
                     return (
@@ -141,6 +143,7 @@ export function SiteHeader({ active }) {
         <div className='rail-flyout__head'><strong>所有产品</strong><a href={href(flyoutItem.path)}><Glyph name='add' size={16} />查看全部</a></div>
         <div className='rail-flyout__list'>
           {flyoutItem.children.map(product => {
+            if (product.folder) { const folderOpen = openProduct === product.id; return <button key={product.id} type='button' className={classNames('rail-flyout__folder', (folderOpen || activeProduct === product.id) && 'is-active')} onClick={() => toggleProduct(product.id)} aria-expanded={folderOpen}><span className='rail-flyout__icon'><Glyph name={product.icon} size={19} /></span><span>{product.label}</span><Glyph name='chevron' size={13} className={classNames('rail-product__chevron', folderOpen && 'is-open')} /></button>; }
             if (product.direct) return <a key={product.id} className={classNames('rail-flyout__direct', active === product.id && 'is-active')} href={href(product.path)} aria-current={active === product.id ? 'page' : undefined}><span className='rail-flyout__icon'><Glyph name={product.icon} size={19} /></span><span>{product.label}</span><Glyph name='arrow' size={13} /></a>;
             const productOpen = openProduct === product.id;
             return (
@@ -156,7 +159,7 @@ export function SiteHeader({ active }) {
     )}
     {showThirdPanel && (
       <aside className={classNames('rail-leaves-panel', collapsed && 'rail-leaves-panel--after-flyout')} aria-label={thirdProduct.label + ' 三级目录'}>
-        <div className='rail-leaves-panel__head'><img src={href(thirdProduct.logo)} alt={thirdProduct.label} /><button type='button' onClick={() => setOpenProduct(null)} aria-label='关闭产品目录' title='关闭'><Glyph name='close' size={15} /></button></div>
+        <div className='rail-leaves-panel__head'>{thirdProduct.logo ? <img src={href(thirdProduct.logo)} alt={thirdProduct.label} /> : <a className='rail-leaves-panel__brand' href={href(thirdProduct.path)}><Glyph name={thirdProduct.icon} size={22} /><span>{thirdProduct.label}</span></a>}<button type='button' onClick={() => setOpenProduct(null)} aria-label='关闭产品目录' title='关闭'><Glyph name='close' size={15} /></button></div>
         {renderLeaves(thirdProduct)}
       </aside>
     )}

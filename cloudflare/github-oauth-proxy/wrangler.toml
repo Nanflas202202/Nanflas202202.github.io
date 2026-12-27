@@ -1,0 +1,18 @@
+# 爱莉的 OAuth 小信使 · Cloudflare Worker 配置～♪
+# 部署前请把 GITHUB_CLIENT_ID 换成你的 GitHub OAuth App 的 Client ID，
+# 并按需调整 ALLOWED_ORIGINS（允许调用它的网页来源，英文逗号分隔）。
+# Client ID 不是秘密；这个 Worker 不需要 client_secret，也不需要任何 wrangler secret。
+
+name = "rattle-oauth-envoy"
+main = "worker.mjs"
+compatibility_date = "2026-12-27"
+workers_dev = true
+
+[vars]
+GITHUB_CLIENT_ID = "Ov23linVcZFCpgjsi6zu"
+ALLOWED_ORIGINS = "https://nanflas202202.github.io,https://nanflas202202-github-io.pages.dev,http://127.0.0.1:43127,http://localhost:43127,http://127.0.0.1:4173,http://localhost:4173"
+
+# 想把 Worker 绑到自己的自定义域（例如 oauth.proxy.yusulif.xyz）时，可以取消注释并在 Dashboard 里配置路由：
+# [[routes]]
+# pattern = "oauth.yusulif.elysianrealm.xyz"
+# custom_domain = true

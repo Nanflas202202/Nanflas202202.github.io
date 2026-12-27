@@ -8,13 +8,16 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",
     "preview": "node scripts/serve.mjs",
-    "test": "node scripts/smoke.mjs"
+    "test": "node scripts/smoke.mjs && node scripts/smoke-rattle.mjs && node scripts/smoke-rattle-github.mjs && node cloudflare/github-oauth-proxy/worker.test.mjs && node scripts/smoke-rattle-react.mjs",
+    "test:rattle": "node scripts/smoke-rattle.mjs && node scripts/smoke-rattle-github.mjs",
+    "test:oauth-worker": "node cloudflare/github-oauth-proxy/worker.test.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "packageManager": "pnpm@11.28.5",
   "dependencies": {
+    "@primer/octicons-react": "19.12.0",
     "marked": "4.3.0",
     "react": "16.14.0",
     "react-dom": "16.14.0",

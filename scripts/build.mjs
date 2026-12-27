@@ -28,6 +28,8 @@ const ROUTES = [
   { page: 'nvt', path: 'pages/products/nfls-virus-trainer.html', accent: '#38bdf8', title: 'Nanflas Virus Trainer · 为校园信息安全而生', description: '免费、开源、由 Python 与 PySide6 打造的校园电脑安全工具。' },
   { page: 'zako', path: 'pages/products/zako-countdown.html', accent: '#ff74c8', title: 'ZakoCountdown · Your Worst Timekeeper', description: '一款拥有灵魂的倒数日应用：主动提醒、桌面微件、三代主题与精确计时。' },
   { page: 'products', path: 'pages/products/index.html', accent: '#0078D7', title: '产品列表 · Yusulif Studio', description: '浏览 Yusulif Studio 当前维护的产品：Nanflas Virus Trainer、ZakoCountdown，以及历史项目档案入口。' },
+  { page: 'webapps', path: 'pages/webapps/index.html', accent: '#0078D7', title: 'WebApps · Yusulif Studio', description: '随仓库收藏的网页应用：XJZNote、Rydirect 与 Rattle PR #27 吃瓜专线。' },
+  { page: 'rattle', path: 'pages/rattle/index.html', accent: '#0078D7', title: 'PR #27「No Thanks」· 吃瓜专线 — Yusulif Studio', description: 'anthropics/rattle PR #27 的独立 React-UWP 阅读快照。', extraScripts: ['pages/rattle/data.js', 'pages/rattle/markdown.js', 'pages/rattle/github.js'] },
   { page: 'download', path: 'pages/studio/download-center.html', accent: '#60a5fa', title: '产品下载中心 · Yusulif Studio', description: '浏览 Yusulif Studio 当前公开作品，并前往官方 GitHub Releases 获取应用。' },
   { page: 'changelog', path: 'pages/studio/changelog.html', accent: '#a78bfa', title: '更新日志 · Nanflas Virus Trainer', description: 'Nanflas Virus Trainer 从 v0.3.0 到 v0.8.0 的全部更新足迹。' },
   { page: 'history', path: 'pages/studio/history.html', accent: '#fbbf24', title: '历史项目档案 · 初三二班工作室', description: '从 CS2B Studio 到 KWY Tech / SY Tech，翻阅初三二班工作室的历史项目合集。' },
@@ -62,6 +64,7 @@ function htmlShell(route) {
     '<body>',
     '  <div id="root" data-page="' + route.page + '"><div class="boot-fallback"><span>✦</span><p>正在点亮 Yusulif Studio…</p></div></div>',
     '  <noscript><div style="padding:32px;text-align:center;color:#201f1e;font-family:Segoe UI,Microsoft YaHei,sans-serif"><h1>需要启用 JavaScript</h1><p>本站的 Fluent 界面由 React 与 react-uwp 在浏览器中渲染，请启用 JavaScript 后再回来呀。</p></div></noscript>',
+    ...(route.extraScripts || []).map(script => '  <script defer src="' + rp + script + '"></script>'),
     '  <script defer src="' + rp + 'assets/react/app.js"></script>',
     '</body>',
     '</html>',
@@ -114,6 +117,8 @@ if (!watch) {
   for (const runtimeDir of ['pages/blog/assets', 'pages/blog/posts']) {
     cpSync(join(root, runtimeDir), join(dist, runtimeDir), { recursive: true });
   }
+  // 吃瓜专页是不经过 React 的轻量静态页：页面、样式、安全笔墨与 PR #27 快照一起原样带进发布目录。
+  cpSync(join(root, 'pages/rattle'), join(dist, 'pages/rattle'), { recursive: true });
   for (const legacy of ['pages/legacy/kwy-virus-trainer.html', 'pages/legacy/nfls-virus-trainer-classic.html']) {
     mkdirSync(dirname(join(dist, legacy)), { recursive: true });
     copyFileSync(join(root, legacy), join(dist, legacy));
