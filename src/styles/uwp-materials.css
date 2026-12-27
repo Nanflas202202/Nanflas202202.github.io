@@ -1,0 +1,58 @@
+/* ═══════════════════════════════════════════════════════════════
+   WinUI 2 · 分页面彩色 Acrylic 材质
+   普通内容页各有独立色相；更新日志为冷蓝、历史档案为暖象牙；
+   主从工作区的头、工具区、列表行、详情表面都真正半透明并保留可读性。
+   ═══════════════════════════════════════════════════════════════ */
+
+/* 所有页面根容器透明：侧栏始终按主页同一透明度采样原始壁纸，正文由各自的磨砂 main 承载。 */
+.app-shell { background: transparent !important; }
+
+/* ── 其他内容页：每一种页面有自己的淡色 Acrylic 底板 ── */
+.nvt-page > main { background: rgba(218,241,252,.46) !important; }
+.zako-page > main { background: rgba(250,231,242,.44) !important; }
+.download-page > main { background: rgba(231,237,253,.45) !important; }
+.products-page > main { background: rgba(226,242,250,.45) !important; }
+.about-page > main { background: rgba(238,243,235,.45) !important; }
+
+/* ── 更新日志：冰川蓝 Acrylic ── */
+.changelog-page > main.workspace-app { background: rgba(197,225,251,.30) !important; -webkit-backdrop-filter: blur(30px) saturate(1.42); backdrop-filter: blur(30px) saturate(1.42); }
+.changelog-page .workspace-head { background: rgba(224,242,255,.21) !important; -webkit-backdrop-filter: blur(24px) saturate(1.3) !important; backdrop-filter: blur(24px) saturate(1.3) !important; }
+.changelog-page .workspace-toolbar.changelog-toolbar { background: rgba(214,238,255,.18) !important; -webkit-backdrop-filter: blur(24px) saturate(1.3) !important; backdrop-filter: blur(24px) saturate(1.3) !important; }
+.changelog-page .workspace-result { background: rgba(226,243,255,.14) !important; border-bottom-color: rgba(255,255,255,.32) !important; }
+.changelog-page .workspace-result .text-link { color: #005a9e; }
+.changelog-page .master-pane { background: rgba(207,233,253,.18) !important; -webkit-backdrop-filter: blur(22px) saturate(1.25) !important; backdrop-filter: blur(22px) saturate(1.25) !important; border-right-color: rgba(255,255,255,.36) !important; }
+.changelog-page .master-pane__head { background: rgba(255,255,255,.17) !important; border-bottom-color: rgba(255,255,255,.32) !important; }
+.changelog-page .release-row { background: rgba(238,248,255,.15) !important; border-bottom-color: rgba(255,255,255,.30) !important; -webkit-backdrop-filter: blur(18px) saturate(1.18); backdrop-filter: blur(18px) saturate(1.18); }
+.changelog-page .release-row:hover { background: rgba(255,255,255,.42) !important; }
+.changelog-page .release-row.is-selected { background: rgba(0,120,215,.18) !important; }
+.changelog-page .release-row.is-selected::before { background: #0078d7; }
+.changelog-page .release-row__icon { background: rgba(0,120,215,.13); }
+.changelog-page .release-row__icon.is-latest { background: #0078d7; }
+.changelog-page .detail-pane { background: rgba(222,241,255,.065) !important; }
+.changelog-page .release-detail { background: rgba(240,249,255,.10) !important; -webkit-backdrop-filter: blur(20px) saturate(1.18); backdrop-filter: blur(20px) saturate(1.18); }
+.changelog-page .release-detail__summary { background: transparent !important; border-color: rgba(32,31,30,.12) !important; }
+.changelog-page .release-detail__changes .release-change { background: rgba(255,255,255,.075) !important; border-bottom-color: rgba(32,31,30,.085) !important; }
+.changelog-page .release-detail__foot { background: transparent !important; border-top-color: rgba(32,31,30,.10) !important; }
+
+/* ── 历史项目档案：暖象牙／琥珀 Acrylic ── */
+.history-page > main.workspace-app { background: rgba(250,236,212,.32) !important; -webkit-backdrop-filter: blur(30px) saturate(1.24); backdrop-filter: blur(30px) saturate(1.24); }
+.history-page .workspace-head { background: rgba(255,244,224,.22) !important; -webkit-backdrop-filter: blur(24px) saturate(1.22) !important; backdrop-filter: blur(24px) saturate(1.22) !important; }
+.history-page .workspace-filter { background: rgba(255,246,228,.21) !important; -webkit-backdrop-filter: blur(24px) saturate(1.22) !important; backdrop-filter: blur(24px) saturate(1.22) !important; }
+.history-page .master-pane { background: rgba(253,241,220,.21) !important; -webkit-backdrop-filter: blur(22px) saturate(1.2) !important; backdrop-filter: blur(22px) saturate(1.2) !important; border-right-color: rgba(255,255,255,.35) !important; }
+.history-page .master-pane__head { background: rgba(255,255,255,.18) !important; border-bottom-color: rgba(255,255,255,.32) !important; }
+.history-page .archive-list-group + .archive-list-group { border-top-color: rgba(126,86,30,.16) !important; }
+.history-page .archive-list-group__head { background: rgba(117,82,38,.10) !important; }
+.history-page .archive-list-group__head > span { background: rgba(135,91,32,.14); color: #7a4d12; }
+.history-page .project-row { background: rgba(255,252,245,.24) !important; border-bottom-color: rgba(255,255,255,.32) !important; -webkit-backdrop-filter: blur(18px) saturate(1.16); backdrop-filter: blur(18px) saturate(1.16); }
+.history-page .project-row:hover { background: rgba(255,252,245,.44) !important; }
+.history-page .project-row.is-selected { background: rgba(197,129,42,.23) !important; }
+.history-page .project-row.is-selected::before { background: #a9650b; }
+.history-page .project-row__icon { background: rgba(139,92,28,.12); color: #85540f; }
+.history-page .project-row.is-selected .project-row__icon { background: rgba(255,255,255,.62); color: #85540f; }
+.history-page .detail-pane { background: rgba(255,250,241,.10) !important; }
+.history-page .archive-detail { background: rgba(255,248,235,.13) !important; -webkit-backdrop-filter: blur(20px) saturate(1.16); backdrop-filter: blur(20px) saturate(1.16); }
+.history-page .archive-detail__icon { background: #9c6114; }
+.history-page .archive-detail__identity > small { color: #85540f; }
+.history-page .archive-fact { background: rgba(255,250,240,.25) !important; }
+.history-page .archive-fact__label > span { background: rgba(139,92,28,.12); color: #85540f; }
+.history-page .archive-detail__foot { background: transparent !important; border-top-color: rgba(32,31,30,.10) !important; }

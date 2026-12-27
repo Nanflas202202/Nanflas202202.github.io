@@ -4,7 +4,7 @@ import { TextBox } from 'react-uwp/TextBox';
 import { ListView } from 'react-uwp/ListView';
 import { CommandBar } from 'react-uwp/CommandBar';
 import { AppBarButtonButton as AppBarButton } from 'react-uwp/AppBarButton';
-import { marked } from 'marked';
+import { MarkdownRender, getMd } from 'react-uwp/MarkdownRender';
 import Glyph from '../components/Icons';
 import { UButton, SiteHeader, Eyebrow, Tag } from '../components/Ui';
 import { POSTS, TAGLINES } from '../data/blog';
@@ -14,21 +14,21 @@ const AUTHOR = '时雨初风';
 const AUTHOR_ROLE = '发件人 · 时雨初风的博客';
 const AUDIENCE = '所有路过的朋友';
 
-// 一封信的正文：按文章 id 读取 Markdown，再用 marked 渲染到 Outlook 阅读窗格。
+// 一封信的正文：按文章 id 读取 Markdown 原文，统一交给 react-uwp 的 MarkdownRender 渲染。
 function useArticle(post) {
-  const [state, setState] = React.useState({ status: post ? 'loading' : 'empty', html: '', reason: '' });
+  const [state, setState] = React.useState({ status: post ? 'loading' : 'empty', text: '', reason: '' });
   React.useEffect(() => {
     let cancelled = false;
-    if (!post) { setState({ status: 'empty', html: '', reason: '' }); return undefined; }
-    setState({ status: 'loading', html: '', reason: '' });
+    if (!post) { setState({ status: 'empty', text: '', reason: '' }); return undefined; }
+    setState({ status: 'loading', text: '', reason: '' });
     fetch(href('pages/blog/posts/' + post.id + '.md')).then(response => {
       if (!response.ok) throw new Error('文章飞向了外太空…');
       return response.text();
     }).then(text => {
       if (cancelled) return;
-      setState({ status: 'ready', html: marked.parse(text), reason: '' });
+      setState({ status: 'ready', text, reason: '' });
     }).catch(error => {
-      if (!cancelled) setState({ status: 'error', html: '', reason: error.message || '读取文章时遇到了小麻烦。' });
+      if (!cancelled) setState({ status: 'error', text: '', reason: error.message || '读取文章时遇到了小麻烦。' });
     });
     return () => { cancelled = true; };
   }, [post]);
@@ -49,10 +49,12 @@ function MailAvatar({ small = false }) {
 }
 
 function MessageBody({ state, className = '' }) {
+  // 使用 react-uwp 自带的 markdown-it 工厂与 MarkdownRender；列表预览与独立文章页共用同一渲染入口。
+  const md = React.useMemo(() => getMd(), []);
   if (state.status === 'loading') return <div className='mail-body-state' role='status'><ProgressRing size={42} dotsNumber={6} speed={1800} /><strong>正在展开信纸…</strong><span>把文字从星尘里取出来</span></div>;
   if (state.status === 'error') return <div className='mail-body-state mail-body-state--error'><span className='empty-state__icon'><Glyph name='book' size={32} /></span><strong>这一封信暂时打不开</strong><span>{state.reason}</span></div>;
   if (state.status === 'empty') return <div className='mail-body-state'><span className='empty-state__icon'><Glyph name='mail' size={32} /></span><strong>选择一封手记开始阅读</strong><span>{TAGLINES[0]}</span></div>;
-  return <div className={classNames('article-markdown mail-prose', className)} dangerouslySetInnerHTML={{ __html: state.html }} />;
+  return <MarkdownRender md={md} text={state.text} className={classNames('article-markdown mail-prose', className)} />;
 }
 
 export function BlogIndexPage() {
@@ -197,22 +199,37 @@ export function BlogPostPage() {
         {!post ? (
           <div className='mail-standalone-state'><span className='empty-state__icon'><Glyph name='book' size={36} /></span><h1>这一封信，暂时找不到</h1><p>文章 ID 不存在，或许它飞去外太空了。</p><div className='action-row'><UButton onClick={() => go('pages/blog/index.html')}>返回收件箱</UButton></div></div>
         ) : (
-          <article className='mail-reader'>
+          <article className='mail-reader article-reader'>
             <div className='mail-reader__toolbar'>
               <a className='mail-back-link' href={href('pages/blog/index.html')}><Glyph name='arrowLeft' size={17} />返回收件箱</a>
               <div className='mail-reader__tools'><span><Glyph name='clock' size={15} />{post.readingTime}</span>{(post.tags || []).map(tag => <Tag key={tag} tone='cyan'>{tag}</Tag>)}</div>
             </div>
-            <header className='mail-reader__head'>
-              <div className='mail-reader__subject'><h1>{post.title}</h1><time dateTime={post.date}>{niceDate(post.date)}</time></div>
-              <div className='mail-from'>
-                <MailAvatar />
-                <div className='mail-from__identity'><strong>{AUTHOR}</strong><span>{AUTHOR_ROLE}</span></div>
-                <div className='mail-reader__to'><small>收件人</small><span>{AUDIENCE}</span></div>
-              </div>
-            </header>
             <div className='mail-reader__body'>
-              <div className='mail-cover mail-reader__cover'><img src={href(post.cover)} alt={post.title + ' 封面'} /></div>
-              {article.status === 'error' ? <div className='mail-body-state mail-body-state--error'><span className='empty-state__icon'><Glyph name='book' size={32} /></span><strong>这一封信暂时打不开</strong><span>{article.reason}</span><div className='action-row'><UButton onClick={() => go('pages/blog/index.html')}>返回收件箱</UButton></div></div> : <MessageBody state={article} />}
+              <aside className='article-reader__side'>
+                <div className='article-reader__details'>
+                  <div className='mail-cover mail-reader__cover'><img src={href(post.cover)} alt={post.title + ' 封面'} /></div>
+                  <div className='article-reader__info'>
+                    <header className='mail-reader__head article-reader__head'>
+                      <div className='mail-reader__subject'><h1>{post.title}</h1><time dateTime={post.date}>{niceDate(post.date)}</time></div>
+                      <div className='mail-from'>
+                        <MailAvatar />
+                        <div className='mail-from__identity'><strong>{AUTHOR}</strong><span>{AUTHOR_ROLE}</span></div>
+                        <div className='mail-reader__to'><small>收件人</small><span>{AUDIENCE}</span></div>
+                      </div>
+                    </header>
+                    <div className='article-reader__meta'>
+                      <div><span>作者</span><strong>{AUTHOR}</strong></div>
+                      <div><span>发布日期</span><strong>{niceDate(post.date)}</strong></div>
+                      <div><span>阅读时长</span><strong>{post.readingTime}</strong></div>
+                      <div><span>主题标签</span><div className='article-reader__tags'>{(post.tags || []).map(tag => <Tag key={tag} tone='cyan'>{tag}</Tag>)}</div></div>
+                    </div>
+                    <div className='article-reader__signature'><Glyph name='sparkles' size={17} /><span>感谢你读到这里。愿这些文字，为你带来一点小小的光。</span></div>
+                  </div>
+                </div>
+              </aside>
+              <section className='article-reader__content' aria-label='文章正文'>
+                {article.status === 'error' ? <div className='mail-body-state mail-body-state--error'><span className='empty-state__icon'><Glyph name='book' size={32} /></span><strong>这一封信暂时打不开</strong><span>{article.reason}</span><div className='action-row'><UButton onClick={() => go('pages/blog/index.html')}>返回收件箱</UButton></div></div> : <MessageBody state={article} />}
+              </section>
             </div>
             <footer className='mail-reader__foot'>
               <div><Glyph name='sparkles' size={18} /><span>时雨初风 · 记录生活中清澈的灵感与代码。</span></div>

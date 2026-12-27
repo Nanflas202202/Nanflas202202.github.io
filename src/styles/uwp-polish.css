@@ -1,0 +1,94 @@
+/* ═══════════════════════════════════════════════════════════════
+   最终材质与品牌校正：WinUI 2 直角、Acrylic 内容底板、纯白邮件窗格
+   ═══════════════════════════════════════════════════════════════ */
+
+/* 全站 UI 直角：控件、卡片、头像底板、状态点与原生 react-uwp 控件一律取消圆角。 */
+*, *::before, *::after { border-radius: 0 !important; }
+
+/* 非主页的普通内容页：整块内容窗格是一层真实的 Acrylic 磨砂底板，文字与卡片不再直接压在清晰壁纸上。 */
+.app-shell:not(.uwp-home-app):not(.outlook-blog) > main { position: relative; background: rgba(243,247,252,.60) !important; -webkit-backdrop-filter: blur(34px) saturate(1.32); backdrop-filter: blur(34px) saturate(1.32); }
+/* 主从工作区也保留同一种磨砂窗口底板，白色面板变成可读性更高的浅色亚克力表面。 */
+.changelog-page > main.workspace-app, .history-page > main.workspace-app { background: rgba(247,249,252,.68) !important; }
+.workspace-app .workspace-head { background: rgba(255,255,255,.60) !important; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
+.workspace-app .workspace-toolbar.changelog-toolbar { background: rgba(250,250,250,.48) !important; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
+.workspace-app .master-pane { background: rgba(250,250,250,.58) !important; }
+.workspace-app .release-detail, .workspace-app .archive-detail { background: rgba(255,255,255,.68) !important; }
+.workspace-app .release-detail__summary, .workspace-app .release-detail__changes .release-change, .workspace-app .archive-detail__head, .workspace-app .archive-detail__foot { background-color: transparent !important; }
+
+/* 博客 / 邮件：列表窗格与阅读窗格都是不透明窗格，禁止继承 Acrylic、背景模糊或壁纸透色。 */
+/* 根容器必须透明：固定侧栏要透过它采样壁纸；仅右侧邮件窗格保持纯白不透明。 */
+.app-shell.outlook-blog { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.outlook-blog > .mail-app, .outlook-blog > .mail-standalone { background: #ffffff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.outlook-blog .mail-list-pane, .outlook-blog .mail-list-head, .outlook-blog .mail-list, .outlook-blog .mail-list-foot { background: #fafafa !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.outlook-blog .mail-reading-pane, .outlook-blog .mail-preview, .outlook-blog .mail-message-head, .outlook-blog .mail-preview__foot, .outlook-blog .mail-commandbar, .outlook-blog .mail-commandbar [class^="command-bar-root-"] { background: #ffffff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.outlook-blog .mail-item { background: #fafafa !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.outlook-blog .mail-item:hover { background: #f1f1f1 !important; }
+.outlook-blog .mail-item.is-selected { background: #d4ebfb !important; }
+.outlook-blog [class^="list-view-"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.outlook-blog .mail-search > div { background: #ffffff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.outlook-blog .mail-avatar, .outlook-blog .mail-pane-icon { background: var(--accent) !important; }
+
+/* ── 新品牌资产在侧栏与首页的尺寸 ── */
+/* 顶部：用户提供的 Yusulif 字标已预处理成透明底白色，不再使用 CSS 反色旧图。 */
+.app-rail .rail-logo { padding: 0 !important; background: transparent !important; box-shadow: none !important; }
+.app-rail .rail-logo img { display: block; width: auto; height: 48px; max-width: 152px; object-fit: contain; object-position: left center; filter: none !important; opacity: 1 !important; }
+
+/* 蓝色导航栏的二级产品：图1为透明 NVT 彩色标志，图3为白色通知标志，直接叠在蓝色 Acrylic 上。 */
+.rail-submenu .rail-product__brand { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; flex: 1; min-width: 0; min-height: 35px; padding: 0 2px; background: transparent !important; box-shadow: none !important; overflow: hidden; }
+.rail-submenu .rail-product__toggle.is-active .rail-product__brand { background: transparent !important; box-shadow: none !important; }
+.rail-submenu .rail-product__brand img { flex: 0 0 auto; display: block; width: 32px; height: 32px; max-width: 32px; max-height: 32px; object-fit: contain; }
+.rail-submenu .rail-product__brand--nvt img { width: 40px; height: 40px; max-width: 40px; max-height: 40px; }
+.rail-submenu .rail-product__brand--zako img { width: 29px; height: 29px; max-width: 29px; max-height: 29px; }
+.rail-product__name { flex: 1; min-width: 0; color: rgba(255,255,255,.94); font-family: var(--font-sans); font-size: 12.8px; font-weight: 400; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-product__toggle.is-active .rail-product__name { color: #ffffff; font-weight: 600; }
+
+/* 首页项目：NVT 透明方标放在干净白底上；Zako 使用用户提供的整枚蓝色应用图标。 */
+.home-classic .home-project__logo { flex: 0 0 86px !important; width: 86px !important; height: 70px !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
+.home-classic .home-project__logo--nvt { padding: 6px !important; background: rgba(255,255,255,.95) !important; box-shadow: 0 0 .5px rgba(0,0,0,.13) !important; }
+.home-classic .home-project__logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.home-classic .home-project__logo--zako img { width: 66px; height: 66px; }
+@media (max-width: 520px) {
+  .home-classic .home-project__logo { flex-basis: 76px !important; width: 76px !important; height: 62px !important; }
+  .home-classic .home-project__logo--zako img { width: 58px; height: 58px; }
+  .rail-submenu .rail-product__brand--nvt img { width: 36px; height: 36px; max-width: 36px; max-height: 36px; }
+}
+
+/* ── 圆角例外：react-uwp 原生圆形控件与头像保留圆润形态，其余矩形 UI 继续直角 ── */
+[class*="toggle-wrapper-"] { border-radius: 999px !important; }
+[class*="toggle-button-"] { border-radius: 50% !important; }
+[class*="slider-controller-"], .react-uwp-slider-controller { border-radius: 999px !important; }
+[class*="progress-ring-"] > div, [class*="progress-ring-"] div[class*="progress-ring-item-"] { border-radius: 50% !important; }
+.mail-avatar { border-radius: 50% !important; }
+.home-character .portrait-dots button { border-radius: 50% !important; }
+.home-character .portrait-dots button.is-active { border-radius: 999px !important; }
+/* 状态点、发件人以外的装饰圆仍保留圆形语义。 */
+.rail-status i, .signal-dot, .tag > i, .project-row__live, .home-character__sep { border-radius: 999px !important; }
+.home-character__sep { border-radius: 0 !important; }
+
+/* ── 导航顺序调整：返回键最上；其下菜单键在左、Logo 在右 ── */
+@media (min-width: 621px) {
+  .app-rail .rail-back.u-btn.u-btn { margin-top: 12px !important; }
+}
+
+/* 蓝色侧栏：历史项目档案作为二级直达入口，与两款产品并列。 */
+.rail-submenu .rail-product__direct { position: relative; display: flex; align-items: center; gap: 7px; width: 100%; min-height: 35px; padding: 7px 8px; color: rgba(255,255,255,.88); font-family: var(--font-sans); font-size: 12.8px; font-weight: 400; line-height: 1.4; text-decoration: none; transition: background .1s ease, color .1s ease; }
+.rail-submenu .rail-product__direct:hover { background: rgba(255,255,255,.10); color: #ffffff; }
+.rail-submenu .rail-product__direct:focus-visible { outline: 2px solid #ffffff; outline-offset: -2px; }
+.rail-submenu .rail-product__direct.is-active { background: rgba(255,255,255,.18); color: #ffffff; font-weight: 600; }
+.rail-submenu .rail-product__direct > .glyph:first-child { flex: 0 0 auto; opacity: .9; }
+.rail-submenu .rail-product__direct > .rail-product__name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-submenu .rail-product__direct > .glyph:last-child { flex: 0 0 auto; margin-left: auto; opacity: .72; }
+
+/* 折叠后的灰色二级面板：历史项目档案同样是直接入口。 */
+.rail-flyout__direct { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 53px; padding: 8px 11px; color: #111111; font-family: var(--font-sans); font-size: 15px; font-weight: 400; line-height: 1.45; text-decoration: none; transition: background .1s ease; }
+.rail-flyout__direct:hover { background: rgba(0,0,0,.055); }
+.rail-flyout__direct:focus-visible { outline: 2px solid #201f1e; outline-offset: -2px; }
+.rail-flyout__direct.is-active { background: rgba(0,120,215,.10); font-weight: 600; }
+.rail-flyout__direct .rail-flyout__icon { flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center; background: rgba(0,120,215,.12); color: var(--accent); }
+.rail-flyout__direct > .rail-product__name { flex: 1; min-width: 0; color: inherit; font-size: inherit; font-weight: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-flyout__direct > .glyph { flex: 0 0 auto; margin-left: auto; color: #605e5c; }
+
+/* 顶部菜单键与 Logo 紧邻：菜单在左，Logo 紧随其右，不推到最右侧。 */
+@media (min-width: 621px) {
+  .app-rail:not(.is-collapsed) .rail-top { justify-content: flex-start !important; gap: 18px !important; }
+}

@@ -5,6 +5,7 @@ import { NAV_ITEMS, RELEASES, classNames, href } from '../lib/site';
 import { Acrylic } from './Acrylic';
 
 const LOGO = 'assets/brand/yusulif-studio-logo.webp';
+const RAIL_LOGO = 'assets/brand/yusulif-studio-wordmark-white.webp';
 
 // react-uwp 的按钮 + 一层轻盈的语气外观；类型、禁用等原生能力原封不动。
 export function UButton({ tone = 'accent', className = '', children, type = 'button', ...rest }) {
@@ -43,7 +44,7 @@ const BACK_FALLBACKS = {
   'blog-post': 'pages/blog/index.html',
 };
 const PARENT_HIGHLIGHT = { nvt: 'products', zako: 'products', history: 'products', changelog: 'products', 'blog-post': 'blog' };
-const PRODUCT_OF = { nvt: 'nvt', zako: 'zako', changelog: 'nvt', history: 'nvt' };
+const PRODUCT_OF = { nvt: 'nvt', zako: 'zako', changelog: 'nvt' };
 
 export function SiteHeader({ active }) {
   const fallback = BACK_FALLBACKS[active];
@@ -52,7 +53,7 @@ export function SiteHeader({ active }) {
   const hash = typeof window !== 'undefined' ? window.location.hash : '';
   const activeLeaf = active === 'nvt' ? (hash === '#features' ? 'nvt-features' : 'nvt-overview')
     : active === 'zako' ? (hash === '#preview' ? 'zako-preview' : hash === '#features' ? 'zako-features' : 'zako-overview')
-      : active === 'changelog' ? 'nvt-changelog' : active === 'history' ? 'nvt-history' : null;
+      : active === 'changelog' ? 'nvt-changelog' : null;
   const [collapsed, setCollapsed] = React.useState(() => typeof window !== 'undefined' && window.innerWidth <= 980);
   const [openPrimary, setOpenPrimary] = React.useState(() => activeGroup === 'products' ? 'products' : null);
   const [openProduct, setOpenProduct] = React.useState(null);
@@ -98,11 +99,11 @@ export function SiteHeader({ active }) {
   return (
     <React.Fragment>
     <Acrylic as='aside' level={80} className={classNames('app-rail', collapsed && 'is-collapsed')} aria-label='Yusulif Studio 应用导航'>
-      <div className='rail-top'>
-        <a className='rail-logo' href={href('index.html')} aria-label='Yusulif Studio 首页'><img src={href(LOGO)} alt='Yusulif Studio · Beyond Exception, Innovation Ignites' /></a>
-        <button type='button' className='rail-toggle' onClick={toggleCollapsed} aria-label={collapsed ? '展开导航栏' : '收起导航栏'} aria-expanded={!collapsed} title={collapsed ? '展开导航栏' : '收起导航栏'}><Glyph name='menu' size={18} /></button>
-      </div>
       {fallback && <UButton tone='ghost' className='rail-back' onClick={goBack} aria-label='返回上一页'><Glyph name='arrowLeft' size={18} /><span className='rail-back__label'>返回</span></UButton>}
+      <div className='rail-top'>
+        <button type='button' className='rail-toggle' onClick={toggleCollapsed} aria-label={collapsed ? '展开导航栏' : '收起导航栏'} aria-expanded={!collapsed} title={collapsed ? '展开导航栏' : '收起导航栏'}><Glyph name='menu' size={18} /></button>
+        <a className='rail-logo' href={href('index.html')} aria-label='Yusulif Studio 首页'><img src={href(RAIL_LOGO)} alt='Yusulif Studio · Beyond Exception, Innovation Ignites' /></a>
+      </div>
       <nav className='rail-nav' aria-label='主导航'>
         {NAV_ITEMS.map(item => {
           const isActive = activeGroup === item.id;
@@ -118,11 +119,12 @@ export function SiteHeader({ active }) {
               {!collapsed && isOpen && (
                 <div className='rail-submenu' aria-label='产品'>
                   {item.children.map(product => {
+                    if (product.direct) return <a key={product.id} className={classNames('rail-product__direct', active === product.id && 'is-active')} href={href(product.path)} aria-current={active === product.id ? 'page' : undefined}><Glyph name={product.icon} size={18} /><span className='rail-product__name'>{product.label}</span><Glyph name='arrow' size={13} /></a>;
                     const productOpen = openProduct === product.id;
                     return (
                       <div className='rail-product' key={product.id}>
                         <button type='button' className={classNames('rail-product__toggle', (productOpen || activeProduct === product.id) && 'is-active')} onClick={() => toggleProduct(product.id)} aria-expanded={productOpen}>
-                          <span className='rail-product__brand'><img src={href(product.logo)} alt='' /><span className='visually-hidden'>{product.label}</span></span><Glyph name='chevron' size={12} className={classNames('rail-product__chevron', productOpen && 'is-open')} />
+                          <span className={'rail-product__brand rail-product__brand--rail rail-product__brand--' + product.id}><img src={href(product.railLogo)} alt='' /><span className='rail-product__name'>{product.label}</span></span><Glyph name='chevron' size={12} className={classNames('rail-product__chevron', productOpen && 'is-open')} />
                         </button>
                       </div>
                     );
@@ -139,6 +141,7 @@ export function SiteHeader({ active }) {
         <div className='rail-flyout__head'><strong>所有产品</strong><a href={href(flyoutItem.path)}><Glyph name='add' size={16} />查看全部</a></div>
         <div className='rail-flyout__list'>
           {flyoutItem.children.map(product => {
+            if (product.direct) return <a key={product.id} className={classNames('rail-flyout__direct', active === product.id && 'is-active')} href={href(product.path)} aria-current={active === product.id ? 'page' : undefined}><span className='rail-flyout__icon'><Glyph name={product.icon} size={19} /></span><span>{product.label}</span><Glyph name='arrow' size={13} /></a>;
             const productOpen = openProduct === product.id;
             return (
               <div className='rail-flyout__product' key={product.id}>

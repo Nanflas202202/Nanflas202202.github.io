@@ -1,6 +1,5 @@
 import React from 'react';
 import { ProgressRing } from 'react-uwp/ProgressRing';
-import { Toggle } from 'react-uwp/Toggle';
 import { ContentDialog } from 'react-uwp/ContentDialog';
 import Glyph from '../components/Icons';
 import { SiteHeader } from '../components/Ui';
@@ -12,8 +11,8 @@ const CHARACTERS = [
   { src: 'assets/home/images/char3.webp', name: '夜航星光', note: '夜色很深，但星光和未读的灵感都还亮着。' },
 ];
 const WORKS = [
-  { id: 'nvt', title: 'Nanflas Virus Trainer', desc: '守护校园电脑的免费开源安全工具。', logo: 'assets/brand/nfls-virus-trainer-logo.webp', path: 'pages/products/nfls-virus-trainer.html' },
-  { id: 'zako', title: 'ZakoCountdown', desc: '有“灵魂”的开源倒数日与纪念日应用。', logo: 'assets/brand/zako-countdown-logo.webp', path: 'pages/products/zako-countdown.html' },
+  { id: 'nvt', title: 'Nanflas Virus Trainer', desc: '守护校园电脑的免费开源安全工具。', logo: 'assets/brand/nvt-mark.webp', path: 'pages/products/nfls-virus-trainer.html' },
+  { id: 'zako', title: 'ZakoCountdown', desc: '有“灵魂”的开源倒数日与纪念日应用。', logo: 'assets/brand/zako-app.webp', path: 'pages/products/zako-countdown.html' },
 ];
 const QUICK_LINKS = [
   { title: '回到旧版', icon: 'arrowLeft', path: 'site-old/index.html' },
@@ -28,17 +27,11 @@ function pad(value) { return String(value).padStart(2, '0'); }
 export default function HomePage() {
   const [now, setNow] = React.useState(() => new Date());
   const [charIndex, setCharIndex] = React.useState(0);
-  const [autoCycle, setAutoCycle] = React.useState(true);
   const [splashVisible, setSplashVisible] = React.useState(true);
   const [splashLeaving, setSplashLeaving] = React.useState(false);
   const [copyrightOpen, setCopyrightOpen] = React.useState(false);
   React.useEffect(() => { const timer = window.setInterval(() => setNow(new Date()), 1000); return () => window.clearInterval(timer); }, []);
   React.useEffect(() => { const fade = window.setTimeout(() => setSplashLeaving(true), 850); const hide = window.setTimeout(() => setSplashVisible(false), 1250); return () => { window.clearTimeout(fade); window.clearTimeout(hide); }; }, []);
-  React.useEffect(() => {
-    if (!autoCycle) return undefined;
-    const timer = window.setInterval(() => setCharIndex(index => (index + 1) % CHARACTERS.length), 6000);
-    return () => window.clearInterval(timer);
-  }, [autoCycle]);
   const switchCharacter = step => setCharIndex(index => (index + step + CHARACTERS.length) % CHARACTERS.length);
   const dateLabel = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
   const character = CHARACTERS[charIndex];
@@ -63,7 +56,7 @@ export default function HomePage() {
           <div className='home-projects'>
             {WORKS.map(work => (
               <a className='home-project' href={href(work.path)} key={work.id}>
-                <span className='home-project__logo'><img src={href(work.logo)} alt={work.title + ' Logo'} /></span>
+                <span className={'home-project__logo home-project__logo--' + work.id}><img src={href(work.logo)} alt={work.title + ' Logo'} /></span>
                 <span className='home-project__copy'><strong>{work.title}</strong><span>{work.desc}</span></span>
                 <Glyph name='chevron' size={18} />
               </a>
@@ -81,13 +74,6 @@ export default function HomePage() {
 
         <aside className='home-character'>
           <img key={character.src} className='home-portrait__image' src={href(character.src)} alt={character.name + '立绘'} draggable='false' onClick={() => switchCharacter(1)} onContextMenu={event => { event.preventDefault(); setCopyrightOpen(true); }} />
-          <div className='home-character__controls'>
-            <button type='button' className='round-btn' onClick={() => switchCharacter(-1)} aria-label='上一幅立绘'><Glyph name='arrowLeft' size={16} /></button>
-            <div className='portrait-dots' aria-label='立绘列表'>{CHARACTERS.map((item, index) => <button type='button' key={item.src} aria-label={'切换到' + item.name} aria-pressed={charIndex === index} className={charIndex === index ? 'is-active' : ''} onClick={() => setCharIndex(index)} />)}</div>
-            <button type='button' className='round-btn' onClick={() => switchCharacter(1)} aria-label='下一幅立绘'><Glyph name='arrow' size={16} /></button>
-            <span className='home-character__sep' />
-            <Toggle defaultToggled={autoCycle} onToggle={value => setAutoCycle(Boolean(value))} label='自动切换' size={18} />
-          </div>
         </aside>
       </main>
 

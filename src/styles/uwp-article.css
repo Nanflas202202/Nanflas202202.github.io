@@ -1,0 +1,189 @@
+/* ═══════════════════════════════════════════════════════════════
+   post.html · 全屏 Acrylic 文章阅读工作区
+   根容器透明供侧栏采样；正文舞台使用独立雾蓝紫磨砂材质并铺满剩余视口。
+   Markdown 由 react-uwp MarkdownRender 输出，这里只负责文章级排版。
+   ═══════════════════════════════════════════════════════════════ */
+
+/* 覆盖博客默认纯白阅读窗格：仅独立文章页换用 Acrylic。 */
+.app-shell.outlook-blog.standalone-mail { background: transparent !important; min-height: 100vh; }
+.outlook-blog.standalone-mail > .mail-standalone {
+  flex: 1 1 auto; width: 100%; min-height: 100vh; align-items: stretch;
+  background: rgba(236,240,253,.46) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(1.34) !important;
+  backdrop-filter: blur(34px) saturate(1.34) !important;
+}
+.standalone-mail .mail-standalone-state { background: transparent !important; }
+
+/* 阅读器本体：不再限制在 1150px 居中窄列，而是铺满右侧全部可用宽度。 */
+.article-reader.mail-reader { flex: 1 1 auto; width: 100%; max-width: none; min-height: 100vh; margin: 0; background: transparent !important; }
+.article-reader .mail-reader__toolbar {
+  min-height: 52px; padding: 8px clamp(22px,3vw,48px);
+  background: rgba(255,255,255,.26) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.18); backdrop-filter: blur(24px) saturate(1.18);
+  border-bottom: 1px solid rgba(255,255,255,.34) !important;
+}
+.article-reader .mail-reader__head {
+  padding: clamp(23px,2.7vw,38px) clamp(24px,3.4vw,58px) clamp(18px,2vw,25px);
+  background: rgba(255,255,255,.13) !important;
+  border-bottom: 1px solid rgba(255,255,255,.34) !important;
+}
+.article-reader .mail-reader__subject { margin-bottom: clamp(17px,2vw,23px); }
+.article-reader .mail-reader__subject h1 { font-size: clamp(29px,3vw,42px); line-height: 1.26; letter-spacing: -.02em; }
+.article-reader .mail-reader__subject time { margin-top: 10px; color: #4f4d4b; font-size: 12.5px; }
+.article-reader .mail-from__identity strong { font-size: 14.5px; }
+.article-reader .mail-from__identity span { color: #4f4d4b; }
+.article-reader .mail-reader__to span { color: #323130; }
+
+/* 正文区域：左侧雾面封面与元数据，右侧宽幅 Acrylic 正文纸；整体撑满剩余高度。 */
+.article-reader .mail-reader__body {
+  flex: 1 1 auto; display: grid; align-items: start;
+  grid-template-columns: clamp(270px,24vw,372px) minmax(0,1fr);
+  gap: clamp(22px,3vw,46px);
+  width: 100%; max-width: none; min-width: 0;
+  padding: clamp(24px,3vw,44px) clamp(22px,3.4vw,58px);
+}
+.article-reader__side { position: sticky; top: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.article-reader__side .mail-reader__cover {
+  display: block; width: 100%; max-width: none; margin: 0; padding: 8px;
+  background: rgba(255,255,255,.24) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.18); backdrop-filter: blur(24px) saturate(1.18);
+  box-shadow: 0 2px 6px rgba(0,30,70,.09), 0 0 .5px rgba(0,0,0,.10);
+}
+.article-reader__side .mail-reader__cover img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.article-reader__meta {
+  display: flex; flex-direction: column; padding: 5px 17px;
+  background: rgba(255,255,255,.25);
+  -webkit-backdrop-filter: blur(26px) saturate(1.16); backdrop-filter: blur(26px) saturate(1.16);
+  box-shadow: 0 1px 3px rgba(0,30,70,.075), 0 0 .5px rgba(0,0,0,.08);
+}
+.article-reader__meta > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(32,31,30,.095); line-height: 1.55; }
+.article-reader__meta > div:last-child { border-bottom: none; }
+.article-reader__meta > div > span { color: #54524f; font-size: 12px; }
+.article-reader__meta > div > strong { color: #201f1e; font-size: 13px; font-weight: 600; text-align: right; }
+.article-reader__tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.article-reader__signature { display: flex; align-items: flex-start; gap: 7px; padding: 2px 4px; color: #484644; font-size: 12px; line-height: 1.75; }
+.article-reader__signature .glyph { flex: 0 0 auto; margin-top: 3px; color: var(--accent); }
+
+.article-reader__content {
+  align-self: stretch; width: 100%; min-width: 0; min-height: 100%;
+  padding: clamp(25px,2.7vw,43px) clamp(24px,3vw,52px);
+  background: rgba(255,255,255,.27);
+  -webkit-backdrop-filter: blur(28px) saturate(1.16); backdrop-filter: blur(28px) saturate(1.16);
+  box-shadow: 0 2px 7px rgba(0,30,70,.09), 0 0 .5px rgba(0,0,0,.09);
+}
+.article-reader__content > div { width: 100%; min-width: 0; }
+.article-reader__content .mail-body-state { min-height: 360px; }
+
+.article-reader .mail-reader__foot {
+  margin-top: auto; padding: 16px clamp(24px,3vw,50px);
+  background: rgba(255,255,255,.22) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.16); backdrop-filter: blur(24px) saturate(1.16);
+  border-top: 1px solid rgba(255,255,255,.34) !important;
+}
+.article-reader .mail-reader__foot > div { color: #4f4d4b; }
+
+/* ── react-uwp MarkdownRender 输出：统一文章与收件箱预览的排版 ── */
+.outlook-blog .mail-prose.react-uwp-markdown-light { color: #201f1e !important; font-family: var(--font-sans) !important; font-size: 15.5px; line-height: 1.9; overflow-wrap: anywhere; }
+.outlook-blog .mail-prose.react-uwp-markdown-light div { height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; width: auto !important; letter-spacing: 0 !important; }
+.outlook-blog .mail-prose h1, .outlook-blog .mail-prose h2, .outlook-blog .mail-prose h3, .outlook-blog .mail-prose h4, .outlook-blog .mail-prose h5, .outlook-blog .mail-prose h6 { color: #111111; font-family: var(--font-display); font-weight: 600; letter-spacing: -.012em; }
+.outlook-blog .mail-prose h1 { margin: 1.35em 0 .65em; padding: 0 0 10px; font-size: 29px; line-height: 1.36; border-bottom: 1px solid rgba(32,31,30,.16); }
+.outlook-blog .mail-prose h2 { margin: 1.55em 0 .55em; padding: 0; font-size: 23px; line-height: 1.42; border-bottom: none; }
+.outlook-blog .mail-prose h3 { margin: 1.45em 0 .5em; font-size: 19px; line-height: 1.48; }
+.outlook-blog .mail-prose h4 { margin: 1.3em 0 .45em; font-size: 16.5px; }
+.outlook-blog .mail-prose h5, .outlook-blog .mail-prose h6 { margin: 1.2em 0 .4em; font-size: 15px; }
+.outlook-blog .mail-prose > :first-child { margin-top: 0; }
+.outlook-blog .mail-prose > :last-child { margin-bottom: 0; }
+.outlook-blog .mail-prose p { margin: .55em 0 1em; line-height: 1.9; }
+.outlook-blog .mail-prose strong { color: #111111; font-weight: 600; }
+.outlook-blog .mail-prose em { font-style: italic; }
+.outlook-blog .mail-prose a { color: #005a9e; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.outlook-blog .mail-prose a:hover { color: #003f70; }
+.outlook-blog .mail-prose ul, .outlook-blog .mail-prose ol { margin: .55em 0 1em; padding-left: 1.65em; }
+.outlook-blog .mail-prose ul { list-style: disc; }
+.outlook-blog .mail-prose ol { list-style: decimal; }
+.outlook-blog .mail-prose li { margin: .3em 0; line-height: 1.82; }
+.outlook-blog .mail-prose li > p { margin: .25em 0; }
+.outlook-blog .mail-prose blockquote { margin: 1.25em 0; padding: 11px 18px; border-left: 4px solid var(--accent); background: rgba(255,255,255,.27); color: #323130; line-height: 1.82; }
+.outlook-blog .mail-prose blockquote blockquote { margin: .8em 0 0; background: rgba(255,255,255,.22); }
+.outlook-blog .mail-prose blockquote > :last-child { margin-bottom: 0; }
+.outlook-blog .mail-prose hr { height: 0; margin: 26px 0; padding: 0; border: 0; border-top: 1px solid rgba(32,31,30,.19); }
+.outlook-blog .mail-prose code { padding: 2px 5px; background: rgba(32,31,30,.075); color: #1f2328; font-family: var(--font-mono); font-size: .9em; }
+.outlook-blog .mail-prose pre { margin: 1.25em 0; padding: 16px 18px; overflow-x: auto; background: rgba(250,250,250,.62) !important; color: #201f1e; line-height: 1.68; box-shadow: inset 0 0 0 1px rgba(0,0,0,.075); }
+.outlook-blog .mail-prose pre code { padding: 0; background: transparent !important; color: inherit; font-family: var(--font-mono); font-size: 13.5px; white-space: pre; }
+.outlook-blog .mail-prose table { display: block; width: 100%; max-width: 100%; margin: 1.25em 0; overflow-x: auto; border-collapse: collapse; background: rgba(255,255,255,.21); font-size: 14px; line-height: 1.68; }
+.outlook-blog .mail-prose th, .outlook-blog .mail-prose td { min-width: 110px; padding: 10px 12px; border: 1px solid rgba(32,31,30,.15); text-align: left; vertical-align: top; }
+.outlook-blog .mail-prose th { background: rgba(255,255,255,.34); color: #201f1e; font-weight: 600; }
+.outlook-blog .mail-prose tr:nth-child(2n) { background: rgba(255,255,255,.13); }
+.outlook-blog .mail-prose img { display: block; width: auto; height: auto; max-width: 100%; max-height: none; margin: 18px 0; background: rgba(255,255,255,.22); box-shadow: 0 2px 6px rgba(0,30,70,.09); }
+.outlook-blog .mail-prose td img { display: inline-block; margin: 6px 0 0; box-shadow: none; }
+.outlook-blog .mail-prose del { opacity: .72; }
+
+@media (max-width: 1100px) {
+  .article-reader .mail-reader__body { grid-template-columns: clamp(250px,25vw,310px) minmax(0,1fr); gap: 24px; padding: 28px 30px; }
+  .article-reader .mail-reader__content { padding: 30px 32px; }
+}
+@media (max-width: 900px) {
+  .article-reader .mail-reader__head { padding: 22px 25px 18px; }
+  .article-reader .mail-reader__body { grid-template-columns: 1fr; gap: 18px; padding: 24px clamp(18px,3vw,30px); }
+  .article-reader__side { position: static; display: grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap: 13px; align-items: stretch; }
+  .article-reader__signature { grid-column: 1 / -1; padding-left: 2px; }
+  .article-reader__content { padding: 27px 28px; }
+}
+@media (max-width: 620px) {
+  .outlook-blog.standalone-mail > .mail-standalone { min-height: calc(100vh - 65px); }
+  .article-reader .mail-reader__toolbar { padding: 8px 18px; }
+  .article-reader .mail-reader__body { padding: 19px 16px 23px; }
+  .article-reader__side { grid-template-columns: 1fr; }
+  .article-reader__side .mail-reader__cover { max-height: 260px; overflow: hidden; }
+  .article-reader__side .mail-reader__cover img { max-height: 244px; object-fit: cover; }
+  .article-reader__content { padding: 23px 19px; }
+  .article-reader .mail-reader__foot { padding: 16px 18px 19px; }
+  .outlook-blog .mail-prose.react-uwp-markdown-light { font-size: 15px; }
+  .outlook-blog .mail-prose h1 { font-size: 25px; }
+  .outlook-blog .mail-prose h2 { font-size: 21px; }
+}
+
+/* ── 左侧统一信息面板：封面、标题、作者、元数据、签名同属一个 Acrylic 区域 ── */
+.article-reader .article-reader__side {
+  position: relative; top: auto; align-self: stretch; display: flex; flex-direction: column; gap: 0;
+  min-width: 0; padding: 0; overflow: hidden;
+  background: rgba(255,255,255,.25);
+  -webkit-backdrop-filter: blur(28px) saturate(1.17); backdrop-filter: blur(28px) saturate(1.17);
+  box-shadow: 0 2px 7px rgba(0,30,70,.09), 0 0 .5px rgba(0,0,0,.09);
+}
+.article-reader__details { display: flex; flex-direction: column; min-width: 0; }
+.article-reader .article-reader__side .mail-reader__cover {
+  width: 100%; max-width: none; max-height: 310px; margin: 0; padding: 8px 8px 0; overflow: hidden;
+  background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important;
+}
+.article-reader .article-reader__side .mail-reader__cover img { display: block; width: 100%; height: auto; max-height: 302px; object-fit: cover; object-position: center; }
+.article-reader__info { display: flex; flex-direction: column; min-width: 0; padding: 18px 18px 17px; }
+
+/* 标题在作者上方；作者行紧随标题与日期之后。 */
+.article-reader .article-reader__side .article-reader__head {
+  margin: 0 !important; padding: 0 0 15px !important;
+  background: transparent !important; border: none !important; border-bottom: 1px solid rgba(32,31,30,.12) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.article-reader .article-reader__side .mail-reader__subject { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0 0 14px; }
+.article-reader .article-reader__side .mail-reader__subject h1 { margin: 0; padding: 0; border: none; color: #201f1e; font-size: clamp(23px,2vw,29px); font-weight: 600; line-height: 1.32; letter-spacing: -.015em; }
+.article-reader .article-reader__side .mail-reader__subject time { margin: 0; color: #4f4d4b; font-size: 12.5px; line-height: 1.55; white-space: nowrap; }
+.article-reader .article-reader__side .mail-from { gap: 9px; }
+.article-reader .article-reader__side .mail-from__identity { min-width: 0; }
+.article-reader .article-reader__side .mail-from__identity strong { font-size: 14px; }
+.article-reader .article-reader__side .mail-from__identity span { font-size: 11px; color: #4f4d4b; }
+.article-reader .article-reader__side .mail-reader__to { margin-left: auto; text-align: right; }
+.article-reader .article-reader__side .article-reader__meta { padding: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.article-reader .article-reader__side .article-reader__meta > div { padding: 11px 0; }
+.article-reader .article-reader__side .article-reader__signature { padding: 12px 0 0; }
+
+@media (max-width: 900px) {
+  .article-reader .article-reader__side { display: flex; flex-direction: column; gap: 0; align-self: stretch; }
+  .article-reader .article-reader__side .mail-reader__cover { max-width: none; }
+  .article-reader .article-reader__side .mail-reader__cover img { max-height: 320px; }
+}
+@media (max-width: 620px) {
+  .article-reader .article-reader__side .mail-reader__cover { max-height: 244px; padding: 6px 6px 0; }
+  .article-reader .article-reader__side .mail-reader__cover img { max-height: 236px; }
+  .article-reader__info { padding: 16px 16px 15px; }
+}

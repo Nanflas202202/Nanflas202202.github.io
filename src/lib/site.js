@@ -31,19 +31,19 @@ export const NAV_ITEMS = [
   {
     id: 'products', label: '产品列表', path: 'pages/products/index.html', icon: 'layers',
     children: [
-      { id: 'nvt', label: 'Nanflas Virus Trainer', icon: 'shield', logo: 'assets/brand/nfls-virus-trainer-logo.webp', path: 'pages/products/nfls-virus-trainer.html', children: [
+      { id: 'nvt', label: 'Nanflas Virus Trainer', icon: 'shield', logo: 'assets/brand/nfls-virus-trainer-logo.webp', railLogo: 'assets/brand/nvt-mark.webp', path: 'pages/products/nfls-virus-trainer.html', children: [
         { id: 'nvt-overview', label: '产品概览', path: 'pages/products/nfls-virus-trainer.html' },
         { id: 'nvt-features', label: '功能特性', path: 'pages/products/nfls-virus-trainer.html#features' },
         { id: 'nvt-changelog', label: '更新日志', path: 'pages/studio/changelog.html' },
-        { id: 'nvt-history', label: '历史项目档案', path: 'pages/studio/history.html' },
         { id: 'nvt-download', label: '官方下载', path: RELEASES.nvt, external: true },
       ] },
-      { id: 'zako', label: 'ZakoCountdown', icon: 'hourglass', logo: 'assets/brand/zako-countdown-logo.webp', path: 'pages/products/zako-countdown.html', children: [
+      { id: 'zako', label: 'ZakoCountdown', icon: 'hourglass', logo: 'assets/brand/zako-countdown-logo.webp', railLogo: 'assets/brand/zako-notify.webp', path: 'pages/products/zako-countdown.html', children: [
         { id: 'zako-overview', label: '产品概览', path: 'pages/products/zako-countdown.html' },
         { id: 'zako-preview', label: '界面预览', path: 'pages/products/zako-countdown.html#preview' },
         { id: 'zako-features', label: '功能特色', path: 'pages/products/zako-countdown.html#features' },
         { id: 'zako-download', label: '官方下载', path: RELEASES.zako, external: true },
       ] },
+      { id: 'history', label: '历史项目档案', direct: true, icon: 'book', path: 'pages/studio/history.html' },
     ],
   },
   { id: 'download', label: '下载中心', path: 'pages/studio/download-center.html', icon: 'download' },
