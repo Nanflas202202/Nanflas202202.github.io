@@ -50,6 +50,11 @@ function extractTask(itemNode) {
   const children = (inline.children || []).map(token => { if (!stripped && token.type === 'text') { stripped = true; return { ...token, content: token.content.replace(/^\[[ xX]\]\s+/, '') }; } return token; });
   return { checked, inline: <React.Fragment>{renderInlineTokens(children, 'task')}</React.Fragment> };
 }
+function TaskItem({ initiallyChecked, children }) {
+  const [checked, setChecked] = React.useState(initiallyChecked);
+  React.useEffect(() => { setChecked(initiallyChecked); }, [initiallyChecked]);
+  return <li className={'uwp-task-item' + (checked ? ' is-checked' : '')} data-task-checked={checked ? 'true' : 'false'}><span className='uwp-task-checkbox'><CheckBox defaultChecked={checked} size={20} onCheck={next => setChecked(!!next)} label={<span className='uwp-task-text'>{children}</span>} /></span></li>;
+}
 function renderBlock(node, key) {
   if (!node || typeof node !== 'object') return null;
   if (node.type === 'inline') return <React.Fragment key={key}>{renderInlineTokens(node.children || [], key)}</React.Fragment>;
@@ -58,7 +63,7 @@ function renderBlock(node, key) {
   if (node.type === 'html_block') return <div key={key} className='uwp-md-html' dangerouslySetInnerHTML={{ __html: node.content }} />;
   if (node.type === 'list_item_open') {
     const task = extractTask(node);
-    if (task) return <li key={key} className={'uwp-task-item' + (task.checked ? ' is-checked' : '')} data-task-checked={task.checked ? 'true' : 'false'}><span className='uwp-task-checkbox'><CheckBox defaultChecked={task.checked} size={21} /></span><span className='uwp-task-text'>{task.inline}</span></li>;
+    if (task) return <TaskItem key={key} initiallyChecked={task.checked}>{task.inline}</TaskItem>;
   }
   if (node.type === 'bullet_list_open') { const taskList = node.children.some(child => child.type === 'list_item_open' && extractTask(child)); return <ul key={key} className={taskList ? 'uwp-task-list' : undefined}>{node.children.map((child, index) => renderBlock(child, key + '-' + index))}</ul>; }
   if (node.type === 'ordered_list_open') return <ol key={key} start={node.attrs && node.attrs.start ? Number(node.attrs.start) : undefined}>{node.children.map((child, index) => renderBlock(child, key + '-' + index))}</ol>;

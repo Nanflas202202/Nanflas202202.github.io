@@ -386,6 +386,15 @@ for (const [route, page, needle] of routeList) {
     assert.deepEqual(taskRows.map(row => row.getAttribute('data-task-checked')), ['true', 'false']);
     assert.ok(taskRows.every(row => row.querySelector('.uwp-task-checkbox > div')), 'each task row mounts react-uwp CheckBox');
     assert.match(taskRows[0].textContent, /内容1/);
+    taskRows[0].querySelector('.uwp-task-checkbox > div').dispatchEvent(new env.w.MouseEvent('click', { bubbles: true, cancelable: true }));
+    await wait(40);
+    assert.equal(taskRows[0].getAttribute('data-task-checked'), 'false', 'clicking the UWP CheckBox unchecks a completed task');
+    taskRows[1].querySelector('.uwp-task-text').dispatchEvent(new env.w.MouseEvent('click', { bubbles: true, cancelable: true }));
+    await wait(40);
+    assert.equal(taskRows[1].getAttribute('data-task-checked'), 'true', 'clicking the native CheckBox label toggles the task too');
+    taskRows[1].querySelector('.uwp-task-checkbox > div').dispatchEvent(new env.w.MouseEvent('click', { bubbles: true, cancelable: true }));
+    await wait(40);
+    assert.equal(taskRows[1].getAttribute('data-task-checked'), 'false', 'second click on the box toggles back');
     assert.ok(doc.querySelector('.mail-reader .mail-prose a.uwp-md-link'), 'Markdown links render through react-uwp HyperLink');
     assert.ok(doc.querySelector('.mail-reader .mail-prose img.uwp-md-image'), 'Markdown images render through react-uwp Image');
     assert.ok(doc.querySelector('.mail-reader .mail-prose .uwp-md-separator'), 'Markdown horizontal rules render through react-uwp Separator');

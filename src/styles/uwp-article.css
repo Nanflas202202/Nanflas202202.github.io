@@ -191,9 +191,11 @@
 /* ── 博客 Markdown：react-uwp getMd token → 原生组件 ── */
 .outlook-blog .mail-prose.uwp-markdown { color: #201f1e; font-family: var(--font-sans); font-size: 15.5px; line-height: 1.9; }
 .outlook-blog .mail-prose .uwp-task-list { margin: .7em 0 1em; padding-left: 0; list-style: none !important; }
-.outlook-blog .mail-prose .uwp-task-item { display: flex; align-items: flex-start; gap: 9px; margin: .38em 0; padding: 4px 0; list-style: none; line-height: 1.75; }
-.outlook-blog .mail-prose .uwp-task-checkbox { flex: 0 0 auto; display: inline-flex; align-items: center; margin-top: 2px; cursor: pointer; }
-.outlook-blog .mail-prose .uwp-task-text { flex: 1; min-width: 0; }
+.outlook-blog .mail-prose .uwp-task-item { margin: .16em 0; padding: 0; list-style: none; line-height: 1.78; }
+.outlook-blog .mail-prose .uwp-task-item > .uwp-task-checkbox { display: flex; align-items: center; width: 100%; min-height: 30px; padding: 2px 0; cursor: pointer; }
+.outlook-blog .mail-prose .uwp-task-item > .uwp-task-checkbox > div { align-items: center; }
+.outlook-blog .mail-prose .uwp-task-text { display: inline; min-width: 0; color: inherit; font: inherit; line-height: 1.78; text-align: left; vertical-align: middle; }
+.outlook-blog .mail-prose .uwp-task-item:hover > .uwp-task-checkbox { background: rgba(0,120,215,.045) !important; }
 .outlook-blog .mail-prose .uwp-md-link { color: #005a9e !important; text-decoration: underline; text-underline-offset: 2px; }
 .outlook-blog .mail-prose .uwp-md-image { max-width: 100%; height: auto; }
 .outlook-blog .mail-prose .uwp-md-separator { width: 100%; margin: 26px 0 !important; }
